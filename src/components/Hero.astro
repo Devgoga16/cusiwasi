@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Wave from './Wave.astro';
+import logo from '../assets/logo.png';
+import { site, wa, MSG_EVALUACION, highlights } from '../data/site';
+---
+<section class="hero" id="inicio">
+  <div class="hero__deco" aria-hidden="true">
+    <span class="dot dot--y" style="top:18%;left:6%"></span>
+    <span class="dot dot--t" style="top:70%;left:3%"></span>
+    <span class="star" style="top:12%;left:46%">✦</span>
+    <span class="star star--c" style="top:82%;left:44%">✦</span>
+    <span class="star star--t" style="top:30%;right:4%">✦</span>
+  </div>
+  <div class="container hero__grid">
+    <div class="hero__copy reveal">
+      <span class="pill">{site.tagline} · Lima Norte</span>
+      <h1>Acompañamos a tu peque en <span class="hl hl--y">cada etapa</span> de su <span class="hl hl--c">desarrollo</span></h1>
+      <p class="lead">Terapias de lenguaje, conducta, atención y ocupacional, además de acompañamiento temprano, nido y talleres. Con paciencia, amor y trabajo en equipo con la familia.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--wa btn--lg" href={wa(MSG_EVALUACION)} target="_blank" rel="noopener">
+          <Icon name="wa" /> Agenda tu evaluación
+        </a>
+        <a class="btn btn--ghost btn--lg" href="#servicios">Ver servicios</a>
+      </div>
+      <ul class="hero__meta">
+        <li><Icon name="pin" /> Locales en Los Olivos y Comas</li>
+        <li><Icon name="heart" /> +4 mil seguidores en Facebook</li>
+      </ul>
+    </div>
+
+    <div class="hero__art reveal" aria-hidden="true">
+      <div class="blob">
+        <Image src={logo} alt="" class="blob__logo" width={480} loading="eager" />
+      </div>
+      <div class="float-card float-card--1"><span class="fc-ico fc-ico--t">💬</span><div><b>Lenguaje</b><small>Terapia</small></div></div>
+      <div class="float-card float-card--2"><span class="fc-ico fc-ico--y">🧩</span><div><b>Conducta</b><small>Terapia</small></div></div>
+      <div class="float-card float-card--3"><span class="fc-ico fc-ico--c">🌱</span><div><b>Desde 3 meses</b><small>Acompañamiento temprano</small></div></div>
+    </div>
+  </div>
+  <Wave position="bottom" />
+</section>
+
+<section class="strip">
+  <div class="container strip__grid">
+    {highlights.map((h) => (
+      <a href="#servicios" data-tab={h.tab} class="strip__item reveal">
+        <span class={`strip__ico strip__ico--${h.color}`}>{h.icon}</span>
+        <h3>{h.title}</h3>
+        <p>{h.text}</p>
+      </a>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { wa } from '../data/site';
+---
+<section class="promo" id="promociones">
+  <div class="container">
+    <div class="promo__box reveal">
+      <div class="promo__deco" aria-hidden="true"><span>🚀</span></div>
+      <div class="promo__copy">
+        <span class="kicker kicker--light">Promociones</span>
+        <h2>¡Abrimos nuevos turnos y cupos!</h2>
+        <p>Con frecuencia lanzamos precios especiales en la <b>evaluación</b> y en las <b>terapias</b>. Los cupos son limitados: pregúntanos por la promoción vigente y reserva el tuyo.</p>
+      </div>
+      <a class="btn btn--yellow btn--lg" href={wa('Hola Cusiwasi, ¿qué promoción tienen vigente para la evaluación y terapias?')} target="_blank" rel="noopener">
+        <Icon name="wa" /> Consultar promoción vigente
+      </a>
+    </div>
+  </div>
+</section>

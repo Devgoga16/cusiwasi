@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import logo from '../assets/logo.png';
+import { wa } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="brand brand--footer">
+      <Image src={logo} alt="" width={80} height={80} />
+      <span class="brand__name">Cusiwasi</span>
+    </div>
+    <p>Centro Integral de Desarrollo Infantil · Los Olivos y Comas, Lima</p>
+    <p class="footer__copy">© <span id="year">{year}</span> Cusiwasi Perú. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href={wa()} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <Icon name="wa" class="" />
+  <span class="wa-float__label">¿Consultas? Escríbenos</span>
+</a>

@@ -1,0 +1,105 @@
+// Datos de Cusiwasi tomados de sus redes (Facebook, Instagram y Linktree).
+// Edita aquí teléfonos, servicios o textos sin tocar los componentes.
+
+export const site = {
+  name: 'Cusiwasi',
+  title: 'Cusiwasi Perú | Centro Integral de Desarrollo Infantil en Los Olivos',
+  description:
+    'Cusiwasi es un Centro Integral de Desarrollo Infantil en Lima Norte. Terapia de lenguaje, conductual, ocupacional, de atención y concentración, acompañamiento temprano, nido y talleres. Agenda tu evaluación.',
+  tagline: 'Centro Integral de Desarrollo Infantil',
+  whatsapp: '51977467294',
+  whatsappDisplay: '977 467 294',
+  phone: '+51926622410',
+  phoneDisplay: '926 622 410',
+  social: {
+    facebook: 'https://www.facebook.com/cusiwasi.peru',
+    instagram: 'https://www.instagram.com/CUSIWASI.PERU/',
+    tiktok: 'https://www.tiktok.com/@cusiwasi',
+  },
+  locales: [
+    {
+      name: 'Local Los Olivos',
+      address: 'Av. Próceres de Huandoy Mz D Lt 2, Los Olivos, Lima',
+      link: 'https://goo.gl/maps/VcPTG7HpNBuK2YQs9',
+      linkLabel: 'Cómo llegar →',
+    },
+    {
+      name: 'Local Comas',
+      address: 'Escríbenos para indicarte la dirección exacta.',
+      waMessage: 'Hola Cusiwasi, ¿me pueden dar la dirección del local de Comas?',
+      linkLabel: 'Pedir ubicación →',
+    },
+  ],
+  mapEmbed:
+    'https://www.google.com/maps?q=Av.+Pr%C3%B3ceres+de+Huandoy,+Los+Olivos,+Lima&output=embed',
+} as const;
+
+/** Enlace de WhatsApp con mensaje pre-escrito. */
+export const wa = (message = 'Hola Cusiwasi, quisiera más información.') =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+
+export const MSG_EVALUACION = 'Hola Cusiwasi, quiero agendar una evaluación para mi pequeño/a.';
+
+export const nav = [
+  { href: '#nosotros', label: 'Nosotros' },
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#galeria', label: 'Galería' },
+  { href: '#promociones', label: 'Promociones' },
+  { href: '#contacto', label: 'Contacto' },
+];
+
+type Color = 'c' | 'y' | 't';
+
+export interface Service {
+  icon: string;
+  title: string;
+  text: string;
+  color: Color;
+  age?: string;
+  waName: string;
+}
+
+export const terapias: Service[] = [
+  { icon: '💬', title: 'Terapia de lenguaje', text: 'Apoyo para que tu peque se comunique y se exprese mejor.', color: 't', waName: 'la Terapia de Lenguaje' },
+  { icon: '🧩', title: 'Terapia conductual', text: 'Le enseñamos a respetar límites, seguir instrucciones y regular sus emociones, para mejorar la convivencia familiar.', color: 'c', waName: 'la Terapia Conductual' },
+  { icon: '🎯', title: 'Terapia de atención y concentración', text: 'Para peques a quienes les cuesta enfocarse y mantener la atención.', color: 'y', waName: 'la Terapia de Atención y Concentración' },
+  { icon: '✋', title: 'Terapia ocupacional', text: 'Acompañamiento para fortalecer su autonomía en las actividades del día a día.', color: 't', waName: 'la Terapia Ocupacional' },
+];
+
+export const primeraInfancia: Service[] = [
+  { icon: '🍼', title: 'Acompañamiento temprano', age: '3 a 11 meses', text: 'Para bebés en sus primeros meses de vida, junto a mamá o papá.', color: 'y', waName: 'Acompañamiento Temprano (3 a 11 meses)' },
+  { icon: '🧸', title: 'Acompañamiento temprano', age: '1 a 2 años', text: 'Para peques que empiezan a caminar, explorar y descubrir el mundo.', color: 'c', waName: 'Acompañamiento Temprano (1 a 2 años)' },
+  { icon: '🏡', title: 'Nido sin acompañamiento', age: '1 a 4 años', text: 'Un espacio para aprender y compartir con otros niños.', color: 't', waName: 'el Nido sin acompañamiento (1 a 4 años)' },
+  { icon: '🌳', title: 'Talleres al aire libre', age: '6 meses a 3 años', text: 'Experiencias para jugar, explorar y aprender al aire libre.', color: 'y', waName: 'los Talleres al aire libre' },
+];
+
+export const highlights = [
+  { icon: '🧠', color: 'c', title: 'Terapias infantiles', text: 'Lenguaje, conductual, ocupacional y de atención y concentración.', tab: 'terapias' },
+  { icon: '👶', color: 'y', title: 'Acompañamiento temprano', text: 'Para bebés desde los 3 meses hasta los 2 años.', tab: 'temprana' },
+  { icon: '🏡', color: 't', title: 'Nido y talleres', text: 'Nido de 1 a 4 años y talleres al aire libre de 6 meses a 3 años.', tab: 'temprana' },
+] as const;
+
+export const signs = [
+  { icon: '😤', text: 'Se frustra cuando algo no le sale y prefiere rendirse.' },
+  { icon: '🏫', text: 'En el cole te comentan que tiene dificultades de conducta.' },
+  { icon: '🗣️', text: 'Notas que necesita apoyo con su lenguaje o comunicación.' },
+  { icon: '🎯', text: 'Le cuesta mantener la atención y concentrarse.' },
+  { icon: '🚦', text: 'Le cuesta respetar límites, seguir normas e instrucciones.' },
+  { icon: '🤝', text: 'Quieres fortalecer sus habilidades sociales y emocionales.' },
+];
+
+export const steps = [
+  { color: 'c', title: 'Escríbenos', text: 'Cuéntanos por WhatsApp qué te preocupa de tu peque.' },
+  { color: 'y', title: 'Agenda la evaluación', text: 'Conocemos a tu peque para entender sus necesidades.' },
+  { color: 't', title: 'Inicia sus sesiones', text: 'Empieza a ver cambios desde las primeras sesiones.' },
+  { color: 'c', title: 'Avanzamos en equipo', text: 'Familia y terapeutas acompañando cada pequeño logro.' },
+] as const;
+
+// Reemplaza `src` por fotos reales (p. ej. importadas desde src/assets/galeria/).
+export const gallery = [
+  { label: 'Sesión de terapia', cls: 'photo--a' },
+  { label: 'Nido', cls: 'photo--b' },
+  { label: 'Taller al aire libre', cls: 'photo--c' },
+  { label: 'Acompañamiento temprano', cls: 'photo--d' },
+  { label: 'Nuestros ambientes', cls: 'photo--e' },
+];

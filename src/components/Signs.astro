@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import Wave from './Wave.astro';
+import { signs, wa } from '../data/site';
+---
+<section class="signs">
+  <Wave position="top" />
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker kicker--light">¿Cuándo consultar?</span>
+      <h2>¿Te identificas con alguna de estas situaciones?</h2>
+      <p>No todos los niños aprenden y se comunican de la misma forma. Entender sus necesidades a tiempo puede marcar la diferencia.</p>
+    </div>
+    <div class="signs__grid">
+      {signs.map((s) => <div class="sign reveal"><span>{s.icon}</span><p>{s.text}</p></div>)}
+    </div>
+    <div class="signs__cta reveal">
+      <p><b>¿Hasta cuándo esperar a que “se le pase”?</b> Actuar a tiempo hace la diferencia.</p>
+      <a class="btn btn--wa btn--lg" href={wa('Hola Cusiwasi, tengo dudas sobre el desarrollo de mi pequeño/a y quisiera orientación.')} target="_blank" rel="noopener">
+        <Icon name="wa" /> Escríbenos y te orientamos
+      </a>
+    </div>
+  </div>
+  <Wave position="bottom" class="wave--cream" />
+</section>

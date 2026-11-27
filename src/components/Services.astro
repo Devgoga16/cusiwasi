@@ -1,0 +1,49 @@
+---
+import ServiceCard from './ServiceCard.astro';
+import { terapias, primeraInfancia, steps } from '../data/site';
+---
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Servicios</span>
+      <h2>Todo lo que tu peque necesita, en un solo lugar</h2>
+      <p>Elige una categoría y consúltanos directamente por WhatsApp sobre el servicio que te interesa.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="Categorías de servicios">
+      <button class="tab is-active" role="tab" aria-selected="true" aria-controls="panel-terapias" id="tab-terapias" data-tab="terapias">Terapias infantiles</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-temprana" id="tab-temprana" data-tab="temprana">Primera infancia</button>
+    </div>
+
+    <div class="panel is-active" id="panel-terapias" role="tabpanel" aria-labelledby="tab-terapias">
+      <div class="cards">
+        {terapias.map((s) => <ServiceCard service={s} />)}
+      </div>
+      <p class="panel__note">💛 También ofrecemos <b>terapias personalizadas</b> según las necesidades de cada peque.</p>
+    </div>
+
+    <div class="panel" id="panel-temprana" role="tabpanel" aria-labelledby="tab-temprana" hidden>
+      <div class="cards">
+        {primeraInfancia.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">¿Cómo empezar?</span>
+      <h2>Empezar es más fácil de lo que crees</h2>
+    </div>
+    <ol class="steps__list">
+      {steps.map((s, i) => (
+        <li class="step reveal">
+          <span class={`step__n step__n--${s.color}`}>{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

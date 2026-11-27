@@ -1,0 +1,12 @@
+---
+interface Props {
+  position: 'top' | 'bottom';
+  class?: string;
+}
+const { position, class: extra = '' } = Astro.props;
+const d =
+  position === 'bottom'
+    ? 'M0,64 C240,128 480,0 720,48 C960,96 1200,16 1440,64 L1440,120 L0,120 Z'
+    : 'M0,56 C240,0 480,120 720,72 C960,24 1200,104 1440,56 L1440,0 L0,0 Z';
+---
+<svg class={`wave wave--${position} ${extra}`.trim()} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d={d} /></svg>
