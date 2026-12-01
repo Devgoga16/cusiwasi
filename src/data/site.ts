@@ -1,6 +1,11 @@
 // Datos de Cusiwasi tomados de sus redes (Facebook, Instagram y Linktree).
 // Edita aquí teléfonos, servicios o textos sin tocar los componentes.
 
+import cusiwasiDesktop from '../assets/banners/cusiwasi-desktop.jpg';
+import cusiwasiMovil from '../assets/banners/cusiwasi-movil.jpg';
+import vocesDesktop from '../assets/banners/voces-colores-desktop.jpg';
+import vocesMovil from '../assets/banners/voces-colores-movil.jpg';
+
 export const site = {
   name: 'Cusiwasi',
   title: 'Cusiwasi Perú | Centro Integral de Desarrollo Infantil en Los Olivos',
@@ -31,6 +36,27 @@ export const wa = (message = 'Hola Cusiwasi, quisiera más información.') =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const MSG_EVALUACION = 'Hola Cusiwasi, quiero agendar una evaluación para mi pequeño/a.';
+
+// Banners del carrusel de portada. Cada uno tiene una imagen para escritorio
+// (1920×900) y otra para celular (1080×1350). Se muestran en este orden.
+export const banners = [
+  {
+    title: 'Pequeños pasos, grandes resultados',
+    cta: 'Agenda tu visita',
+    waMessage: 'Hola Cusiwasi, quiero agendar una visita.',
+    desktop: cusiwasiDesktop,
+    mobile: cusiwasiMovil,
+    alt: 'Terapeuta de Cusiwasi trabajando con un niño en una sesión',
+  },
+  {
+    title: 'El primer espacio donde se sienten seguros para explorar',
+    cta: 'Agenda tu visita',
+    waMessage: 'Hola, quiero agendar una visita al Nido Voces y Colores.',
+    desktop: vocesDesktop,
+    mobile: vocesMovil,
+    alt: 'Maestra del Nido Voces y Colores acompañando a dos niños mientras exploran',
+  },
+];
 
 export const nav = [
   { href: '#nosotros', label: 'Nosotros' },

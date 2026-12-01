@@ -1,45 +1,81 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import Icon from './Icon.astro';
-import Wave from './Wave.astro';
-import logo from '../assets/logo.png';
-import { site, wa, MSG_EVALUACION, highlights } from '../data/site';
----
-<section class="hero" id="inicio">
-  <div class="hero__deco" aria-hidden="true">
-    <span class="dot dot--y" style="top:18%;left:6%"></span>
-    <span class="dot dot--t" style="top:70%;left:3%"></span>
-    <span class="star" style="top:12%;left:46%">✦</span>
-    <span class="star star--c" style="top:82%;left:44%">✦</span>
-    <span class="star star--t" style="top:30%;right:4%">✦</span>
-  </div>
-  <div class="container hero__grid">
-    <div class="hero__copy reveal">
-      <span class="pill">{site.tagline} · Lima Norte</span>
-      <h1>Acompañamos a tu peque en <span class="hl hl--y">cada etapa</span> de su <span class="hl hl--c">desarrollo</span></h1>
-      <p class="lead">Terapias de lenguaje, conducta, atención y ocupacional, además de acompañamiento temprano, nido y talleres. Con paciencia, amor y trabajo en equipo con la familia.</p>
-      <div class="hero__ctas">
-        <a class="btn btn--wa btn--lg" href={wa(MSG_EVALUACION)} target="_blank" rel="noopener">
-          <Icon name="wa" /> Agenda tu evaluación
-        </a>
-        <a class="btn btn--ghost btn--lg" href="#servicios">Ver servicios</a>
-      </div>
-      <ul class="hero__meta">
-        <li><Icon name="pin" /> Av. Próceres de Huandoy, Los Olivos</li>
-        <li><Icon name="heart" /> +4 mil seguidores en Facebook</li>
-      </ul>
-    </div>
+import { wa, banners, highlights } from '../data/site';
 
-    <div class="hero__art reveal" aria-hidden="true">
-      <div class="blob">
-        <Image src={logo} alt="" class="blob__logo" width={480} loading="eager" />
+// Cada banner tiene dos imágenes: horizontal (escritorio) y vertical (celular).
+// <picture> elige cuál descargar según el ancho de la pantalla.
+const slides = await Promise.all(
+  banners.map(async (b) => {
+    const [d1280, d1920, m720, m1080] = await Promise.all([
+      getImage({ src: b.desktop, width: 1280, format: 'webp' }),
+      getImage({ src: b.desktop, width: 1920, format: 'webp' }),
+      getImage({ src: b.mobile, width: 720, format: 'webp' }),
+      getImage({ src: b.mobile, width: 1080, format: 'webp' }),
+    ]);
+    return {
+      ...b,
+      desktopSrcset: `${d1280.src} 1280w, ${d1920.src} 1920w`,
+      mobileSrcset: `${m720.src} 720w, ${m1080.src} 1080w`,
+      fallback: d1920.src,
+    };
+  })
+);
+---
+<section class="slider" id="inicio" aria-roledescription="carrusel" aria-label="Portada">
+  <div class="slider__track">
+    {slides.map((s, i) => (
+      <div
+        class:list={['slide', { 'is-active': i === 0 }]}
+        role="group"
+        aria-roledescription="diapositiva"
+        aria-label={`${i + 1} de ${slides.length}`}
+        aria-hidden={i === 0 ? undefined : 'true'}
+        inert={i === 0 ? undefined : true}
+      >
+        <picture class="slide__media">
+          <source media="(max-width: 760px)" srcset={s.mobileSrcset} sizes="100vw" width="1080" height="1350" />
+          <source srcset={s.desktopSrcset} sizes="100vw" width="1920" height="900" />
+          <img
+            src={s.fallback}
+            alt={s.alt}
+            width="1920"
+            height="900"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : undefined}
+            decoding="async"
+          />
+        </picture>
+        <div class="slide__content">
+          <div class="container">
+            <div class="slide__copy">
+              {i === 0 ? <h1>{s.title}</h1> : <h2>{s.title}</h2>}
+              <a class="btn btn--wa btn--lg" href={wa(s.waMessage)} target="_blank" rel="noopener">
+                <Icon name="wa" /> {s.cta}
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="float-card float-card--1"><span class="fc-ico fc-ico--t">💬</span><div><b>Lenguaje</b><small>Terapia</small></div></div>
-      <div class="float-card float-card--2"><span class="fc-ico fc-ico--y">🧩</span><div><b>Conducta</b><small>Terapia</small></div></div>
-      <div class="float-card float-card--3"><span class="fc-ico fc-ico--c">🌱</span><div><b>Desde 3 meses</b><small>Acompañamiento temprano</small></div></div>
-    </div>
+    ))}
   </div>
-  <Wave position="bottom" />
+
+  {slides.length > 1 && (
+    <div class="slider__controls">
+      <button class="slider__arrow slider__arrow--prev" type="button" aria-label="Banner anterior">‹</button>
+      <div class="slider__dots">
+        {slides.map((_, i) => (
+          <button
+            class:list={['slider__dot', { 'is-active': i === 0 }]}
+            type="button"
+            aria-label={`Ir al banner ${i + 1}`}
+            aria-current={i === 0 ? 'true' : undefined}
+          ></button>
+        ))}
+      </div>
+      <button class="slider__arrow slider__arrow--next" type="button" aria-label="Banner siguiente">›</button>
+    </div>
+  )}
 </section>
 
 <section class="strip">
