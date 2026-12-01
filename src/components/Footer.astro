@@ -7,8 +7,9 @@ import { wa, NIDO_URL } from '../data/site';
 interface Props {
   /** Mensaje del botón flotante de WhatsApp. */
   waMessage?: string;
+  waNumber?: string;
 }
-const { waMessage } = Astro.props;
+const { waMessage, waNumber } = Astro.props;
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
@@ -22,7 +23,7 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 
-<a class="wa-float" href={wa(waMessage)} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+<a class="wa-float" href={wa(waMessage, waNumber)} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <Icon name="wa" class="" />
   <span class="wa-float__label">¿Consultas? Escríbenos</span>
 </a>

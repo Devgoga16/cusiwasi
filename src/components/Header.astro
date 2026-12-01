@@ -8,8 +8,9 @@ interface Props {
   /** Texto y mensaje del botón verde del menú (cambia en la página del nido). */
   ctaLabel?: string;
   ctaMessage?: string;
+  ctaNumber?: string;
 }
-const { ctaLabel = 'Agenda tu evaluación', ctaMessage = MSG_EVALUACION } = Astro.props;
+const { ctaLabel = 'Agenda tu evaluación', ctaMessage = MSG_EVALUACION, ctaNumber } = Astro.props;
 const onNido = Astro.url.pathname.startsWith(NIDO_URL.replace(/\/$/, ''));
 ---
 <header class="header" id="header">
@@ -24,7 +25,7 @@ const onNido = Astro.url.pathname.startsWith(NIDO_URL.replace(/\/$/, ''));
         <span class="nav__nido-badge">Nuevo</span>
         <span class="nav__nido-name">Nido <b>Voces <i>&amp;</i> Colores</b></span>
       </a>
-      <a class="btn btn--wa nav__cta" href={wa(ctaMessage)} target="_blank" rel="noopener">
+      <a class="btn btn--wa nav__cta" href={wa(ctaMessage, ctaNumber)} target="_blank" rel="noopener">
         <Icon name="wa" /> {ctaLabel}
       </a>
     </nav>

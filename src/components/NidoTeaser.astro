@@ -1,7 +1,7 @@
 ---
 // Bloque llamativo en la página principal que invita a conocer el nido.
 import { Image } from 'astro:assets';
-import foto from '../assets/banners/voces-colores-desktop.jpg';
+import foto from '../assets/nido/nido-bloques.jpg';
 import { NIDO_URL } from '../data/site';
 import { nido } from '../data/nido';
 ---
@@ -9,10 +9,10 @@ import { nido } from '../data/nido';
   <div class="container">
     <a class="vc-teaser__box reveal" href={NIDO_URL}>
       <div class="vc-teaser__media">
-        <Image src={foto} alt="" widths={[640, 960]} sizes="(max-width: 900px) 100vw, 560px" />
+        <Image src={foto} alt="" widths={[640, 960, 1304]} sizes="(max-width: 900px) 100vw, 560px" />
       </div>
       <div class="vc-teaser__copy">
-        <span class="vc-pill">✨ Nuevo · Nido de 1 a 4 años</span>
+        <span class="vc-pill">✨ Nido 2027 · 1 a 4 años · Inicio en marzo</span>
         <h2>Conoce el Nido <span class="vc-c--o">Voces</span> <span class="vc-c--y">&amp;</span> <span class="vc-c--t">Colores</span></h2>
         <p>{nido.intro}</p>
         <span class="btn btn--vc">Descubre el nido →</span>

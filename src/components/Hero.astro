@@ -50,7 +50,7 @@ const slides = await Promise.all(
           <div class="container">
             <div class="slide__copy">
               {i === 0 ? <h1>{s.title}</h1> : <h2>{s.title}</h2>}
-              <a class="btn btn--wa btn--lg" href={wa(s.waMessage)} target="_blank" rel="noopener">
+              <a class="btn btn--wa btn--lg" href={wa(s.waMessage, s.waNumber)} target="_blank" rel="noopener">
                 <Icon name="wa" /> {s.cta}
               </a>
             </div>

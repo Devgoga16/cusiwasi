@@ -1,88 +1,82 @@
-// ⚠️ DATOS SIMULADOS del Nido Voces y Colores.
-// Todo lo de este archivo es contenido de ejemplo para armar la página:
-// reemplaza salas, horarios, rutina, preguntas, etc. con la información real.
+// Datos del Nido Voces y Colores, tomados del folleto "Nido 2027".
+// Edita aquí precios, horarios o textos sin tocar la página.
 
-import { site } from './site';
+import { NIDO_WHATSAPP } from './site';
 
 export const nido = {
   name: 'Voces y Colores',
   fullName: 'Nido Voces y Colores',
-  title: 'Nido Voces y Colores | Nido para niños de 1 a 4 años en Los Olivos',
+  title: 'Nido Voces y Colores 2027 | Nido para niños de 1 a 4 años en Los Olivos y Surco',
   description:
-    'Voces y Colores es el nido de Cusiwasi en Los Olivos para niños de 1 a 4 años: aprendizaje a través del juego, materiales naturales, grupos reducidos y el respaldo de nuestro equipo de terapeutas. Agenda tu visita.',
+    'Nido Voces y Colores: programa 2027 para niñas y niños de 1 a 4 años, inspirado en Montessori, Reggio Emilia y Pikler. Inicio en marzo 2027, sedes Los Olivos y Surco. Agenda tu visita.',
+  year: '2027',
+  slogan: 'Voces que crean y construyen el mundo',
   tagline: 'El primer espacio donde se sienten seguros para explorar',
   intro:
-    'Un nido cálido, con grupos pequeños y materiales naturales, donde tu peque aprende jugando, hace sus primeros amigos y gana confianza a su propio ritmo.',
+    'Experiencias vivenciales que impulsan la socialización, la imaginación y la creatividad de tu peque, en aulas pensadas para explorar con libertad.',
+  chips: ['1 a 4 años', 'Inicio: marzo 2027', 'Sedes Los Olivos y Surco'],
+  whatsapp: NIDO_WHATSAPP,
   whatsappMsg: 'Hola, quiero agendar una visita al Nido Voces y Colores.',
-  infoMsg: 'Hola, quisiera información sobre el Nido Voces y Colores (precios, horarios y vacantes).',
-  address: site.local.address,
-  chips: ['1 a 4 años', 'Grupos de máx. 8 niños', 'Los Olivos'],
+  infoMsg: 'Hola, quisiera información sobre la inscripción al Nido Voces y Colores 2027.',
+  contacto: { name: 'Sandy Rojas', role: 'Admisión', phoneDisplay: '918 559 763', phone: '+51918559763' },
 };
 
-type Color = 'o' | 't' | 'y' | 'r';
+export const objetivo =
+  'Fomentar un desarrollo integral de alta calidad para los niños y niñas peruanos, mediante experiencias de aprendizaje vivenciales que impulsen la socialización, la imaginación y la creatividad. Estas experiencias buscan fortalecer su inteligencia emocional, promoviendo habilidades que favorezcan su independencia, autoestima y confianza.';
 
-export const pilares: { icon: string; title: string; text: string; color: Color }[] = [
-  { icon: '🧸', color: 'o', title: 'Aprender jugando', text: 'El juego es su forma natural de aprender: exploran, crean y descubren el mundo a su ritmo.' },
-  { icon: '🌿', color: 't', title: 'Materiales naturales', text: 'Madera, telas, piedras y elementos de la naturaleza que despiertan sus sentidos y su curiosidad.' },
-  { icon: '👩‍👧', color: 'y', title: 'Grupos reducidos', text: 'Pocas niñas y niños por sala para que cada uno reciba atención cercana y personalizada.' },
-  { icon: '💛', color: 'r', title: 'Respaldo Cusiwasi', text: 'Nuestro equipo de terapeutas acompaña su desarrollo de lenguaje, conducta y emociones.' },
+export const info: { icon: string; label: string; value: string[]; note?: boolean }[] = [
+  { icon: '🧒', label: 'Dirigido a', value: ['Niñas y niños de 1 a 4 años'] },
+  { icon: '📅', label: 'Fecha de inicio', value: ['Marzo 2027'] },
+  { icon: '🗓️', label: 'Frecuencia', value: ['3 o 5 veces por semana'], note: true },
+  { icon: '⏳', label: 'Duración', value: ['10 meses'] },
+  { icon: '🕘', label: 'Horarios', value: ['8:45 a.m. a 12:30 p.m.', '8:30 a.m. a 12:45 p.m.'], note: true },
 ];
 
-export const salas: { name: string; age: string; text: string; color: Color; icon: string; focus: string[] }[] = [
-  {
-    name: 'Sala Semillitas', age: '1 a 2 años', color: 'y', icon: '🌱',
-    text: 'Primeros pasos fuera de casa, con mucho cariño y un periodo de adaptación tranquilo.',
-    focus: ['Adaptación y vínculo', 'Exploración sensorial', 'Primeras palabras'],
-  },
-  {
-    name: 'Sala Exploradores', age: '2 a 3 años', color: 't', icon: '🔍',
-    text: 'Curiosidad a mil: descubren, preguntan y empiezan a jugar con otros niños.',
-    focus: ['Lenguaje y comunicación', 'Autonomía (control de esfínteres)', 'Juego compartido'],
-  },
-  {
-    name: 'Sala Descubridores', age: '3 a 4 años', color: 'o', icon: '🎨',
-    text: 'Se preparan para el inicial con proyectos, arte y retos que los hacen sentir capaces.',
-    focus: ['Pre-escritura y pre-matemática', 'Habilidades sociales', 'Arte y expresión'],
-  },
+export const metodologia = [
+  'Creemos que el contacto con el entorno es una puerta abierta al descubrimiento, donde cada experiencia despierta la curiosidad, la creatividad y la inteligencia emocional de los niños. A través del juego libre, la exploración y la interacción con su mundo, los pequeños aprenden a reconocer sus emociones, expresar sus ideas y construir conocimiento de manera natural.',
+  'Nuestra propuesta pedagógica se inspira en las corrientes más significativas de la escuela activa, creando experiencias vivenciales y lúdicas que promueven la autonomía, la independencia y la capacidad de imaginar, sentir y crear.',
+];
+export const corrientes = ['Montessori', 'Reggio Emilia', 'Pikler'];
+
+export const aula = {
+  title: 'El aula como tercer maestro',
+  text: [
+    'En el enfoque Reggio Emilia, el aula se convierte en un aliado activo del aprendizaje, donde cada elemento está pensado para potenciar el desarrollo infantil. El diseño del espacio, la distribución por sectores y la elección de colores no son decisiones decorativas, sino pedagógicas: la luz natural invita a la calma y la curiosidad, los materiales accesibles fomentan la autonomía, y los colores suaves y naturales ayudan a la concentración y al bienestar emocional.',
+    'Así, el aula enseña, acoge y motiva, convirtiéndose verdaderamente en el tercer maestro de los niños.',
+  ],
+  sectores: [
+    { icon: '🎨', name: 'Arte' },
+    { icon: '🧱', name: 'Construcción' },
+    { icon: '📚', name: 'Lectura' },
+    { icon: '🎭', name: 'Juego simbólico' },
+  ],
+};
+
+export const beneficios: { icon: string; text: string }[] = [
+  { icon: '🌱', text: 'Experiencias de la vida real que desarrollan habilidades para su independencia, autoestima y seguridad.' },
+  { icon: '🤗', text: 'Proceso de adaptación progresivo y respetuoso con la familia.' },
+  { icon: '🧠', text: 'Acompañamiento pedagógico y psicológico para la familia.' },
+  { icon: '👩‍🏫', text: 'Maestras y psicólogas con formación en metodologías socioconstructivistas.' },
+  { icon: '🍲', text: 'Vivencia culinaria: preparar alimentos, disponer la mesa y compartir la comida en grupo.' },
+  { icon: '👫', text: 'Grupos pequeños para distintos momentos de aprendizaje.' },
+  { icon: '📝', text: 'Reportes semanales y semestrales del aprendizaje de tu hijo.' },
+  { icon: '🔍', text: 'Reuniones semestrales de investigación para compartir los procesos de aprendizaje grupal.' },
+  { icon: '💬', text: 'Comunicación personalizada con las familias.' },
 ];
 
-export const rutina: { time: string; title: string; icon: string }[] = [
-  { time: '8:30', icon: '👋', title: 'Bienvenida y juego libre' },
-  { time: '9:00', icon: '🎶', title: 'Círculo: canciones y saludo' },
-  { time: '9:30', icon: '🧩', title: 'Exploración y actividades por áreas' },
-  { time: '10:30', icon: '🍎', title: 'Lonchera saludable' },
-  { time: '11:00', icon: '🌳', title: 'Juego al aire libre' },
-  { time: '11:45', icon: '📚', title: 'Cuentos y relajación' },
-  { time: '12:30', icon: '🏠', title: 'Despedida' },
-];
-
-export const horarios = [
-  { label: 'Horario regular', value: 'Lunes a viernes · 8:30 a.m. – 12:30 p.m.' },
-  { label: 'Horario extendido', value: 'Hasta la 1:30 p.m. (opcional)' },
-  { label: 'Frecuencia', value: '3 o 5 días por semana' },
-  { label: 'Matrícula', value: 'Vacantes abiertas todo el año (según disponibilidad)' },
-];
-
-export const incluye = [
-  'Periodo de adaptación acompañado',
-  'Evaluación inicial de desarrollo',
-  'Reporte de avances cada trimestre',
-  'Comunicación diaria con la familia',
-  'Talleres para mamá y papá',
-  'Apoyo del equipo de terapeutas Cusiwasi',
-];
-
-export const galeriaNido = [
-  { label: 'Rincón de lectura', cls: 'photo--b' },
-  { label: 'Sala de exploración', cls: 'photo--c' },
-  { label: 'Patio de juegos', cls: 'photo--e' },
-  { label: 'Arte y pintura', cls: 'photo--d' },
-];
-
-export const faqs = [
-  { q: '¿Desde qué edad pueden ingresar?', a: 'Recibimos niñas y niños desde 1 año hasta los 4 años. Los agrupamos por edad en tres salas.' },
-  { q: '¿Cómo es el periodo de adaptación?', a: 'Es gradual: los primeros días mamá o papá pueden acompañar y el tiempo de permanencia aumenta poco a poco, según cómo se sienta tu peque.' },
-  { q: '¿Cuántos niños hay por sala?', a: 'Trabajamos con grupos reducidos de máximo 8 niños por sala, con una maestra y una auxiliar.' },
-  { q: '¿Tienen que controlar esfínteres para entrar?', a: 'No. Acompañamos ese proceso junto con la familia, respetando el ritmo de cada niño.' },
-  { q: '¿Puedo visitar el nido antes de matricular?', a: '¡Claro! Agenda una visita por WhatsApp y te mostramos las salas y te contamos cómo trabajamos.' },
-];
+// Inversión 2027 (10 cuotas). "L, M y V" = 3 veces por semana; "L a V" = 5 veces.
+export const inversion = {
+  sedes: [
+    { sede: 'Los Olivos', matricula: 'S/ 299', tres: 'S/ 459', cinco: 'S/ 609' },
+    { sede: 'Surco', matricula: 'S/ 499', tres: 'S/ 759', cinco: 'S/ 949' },
+  ],
+  // Promoción con fecha límite: se muestra sólo hasta esa fecha (ver la página).
+  promo: { text: '30% de descuento en la matrícula', until: '2026-11-30', untilLabel: '30 de noviembre del 2026' },
+  condiciones: [
+    'La inscripción al programa está sujeta a una evaluación.',
+    'Para reservar una vacante es necesario realizar el pago de matrícula y primera cuota.',
+    'Pago de matrícula y materiales no reembolsable.',
+    'No hay acceso a recuperaciones.',
+    'Descuento del 10% por el pago anual anticipado.',
+  ],
+};

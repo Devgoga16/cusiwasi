@@ -32,8 +32,11 @@ export const site = {
 } as const;
 
 /** Enlace de WhatsApp con mensaje pre-escrito. */
-export const wa = (message = 'Hola Cusiwasi, quisiera más información.') =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+export const wa = (message = 'Hola Cusiwasi, quisiera más información.', number: string = site.whatsapp) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+
+/** WhatsApp de Admisión del Nido Voces y Colores (del folleto Nido 2027). */
+export const NIDO_WHATSAPP = '51918559763';
 
 export const MSG_EVALUACION = 'Hola Cusiwasi, quiero agendar una evaluación para mi pequeño/a.';
 
@@ -52,6 +55,7 @@ export const banners = [
     title: 'El primer espacio donde se sienten seguros para explorar',
     cta: 'Agenda tu visita',
     waMessage: 'Hola, quiero agendar una visita al Nido Voces y Colores.',
+    waNumber: NIDO_WHATSAPP,
     desktop: vocesDesktop,
     mobile: vocesMovil,
     alt: 'Maestra del Nido Voces y Colores acompañando a dos niños mientras exploran',
