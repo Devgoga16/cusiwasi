@@ -2,7 +2,13 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import logo from '../assets/logo.png';
-import { wa } from '../data/site';
+import { wa, NIDO_URL } from '../data/site';
+
+interface Props {
+  /** Mensaje del botón flotante de WhatsApp. */
+  waMessage?: string;
+}
+const { waMessage } = Astro.props;
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
@@ -11,12 +17,12 @@ const year = new Date().getFullYear();
       <Image src={logo} alt="" width={80} height={80} />
       <span class="brand__name">Cusiwasi</span>
     </div>
-    <p>Centro Integral de Desarrollo Infantil · Los Olivos, Lima</p>
+    <p>Centro Integral de Desarrollo Infantil · Los Olivos, Lima · <a class="footer__link" href={NIDO_URL}>Nido Voces &amp; Colores</a></p>
     <p class="footer__copy">© <span id="year">{year}</span> Cusiwasi Perú. Todos los derechos reservados.</p>
   </div>
 </footer>
 
-<a class="wa-float" href={wa()} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+<a class="wa-float" href={wa(waMessage)} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <Icon name="wa" class="" />
   <span class="wa-float__label">¿Consultas? Escríbenos</span>
 </a>

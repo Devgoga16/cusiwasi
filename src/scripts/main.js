@@ -1,4 +1,18 @@
 (() => {
+  // Splash: se oculta cuando la página terminó de cargar, pero dejamos
+  // que el logo termine de armarse (≈1.9 s) para que no parpadee.
+  const splash = document.getElementById('splash');
+  if (splash) {
+    const MIN = 1900; // ms desde que empezó a cargar la página
+    const hide = () => {
+      setTimeout(() => {
+        splash.classList.add('is-done');
+        setTimeout(() => splash.remove(), 600);
+      }, Math.max(0, MIN - performance.now()));
+    };
+    if (document.readyState === 'complete') hide(); else window.addEventListener('load', hide, { once: true });
+  }
+
   const header = document.getElementById('header');
   const burger = document.getElementById('burger');
   const nav = document.getElementById('nav');
@@ -36,16 +50,40 @@
     a.addEventListener('click', () => showTab(a.dataset.tab)));
 
   // Active nav link
-  const links = [...nav.querySelectorAll('a[href^="#"]:not(.btn)')];
-  const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+  // Only links that point to a section of *this* page take part.
+  const links = [...nav.querySelectorAll('a[href*="#"]:not(.btn)')]
+    .filter(l => new URL(l.href).pathname === location.pathname);
+  const sections = links.map(l => document.getElementById(new URL(l.href).hash.slice(1))).filter(Boolean);
   const markCurrent = () => {
     const y = window.innerHeight * 0.4;
     let current = null;
     sections.forEach(s => { if (s.getBoundingClientRect().top <= y) current = s.id; });
-    links.forEach(l => l.classList.toggle('is-current', l.getAttribute('href') === '#' + current));
+    links.forEach(l => l.classList.toggle('is-current', new URL(l.href).hash === '#' + current));
   };
   markCurrent();
   window.addEventListener('scroll', markCurrent, { passive: true });
+
+  // Nido page: highlight the section in the sticky sub-menu
+  const sub = document.querySelector('.vc-subnav');
+  if (sub) {
+    const subLinks = [...sub.querySelectorAll('a[href^="#"]')];
+    const subSecs = subLinks.map(l => document.querySelector(l.getAttribute('href')));
+    const markSub = () => {
+      const y = window.innerHeight * 0.35;
+      let cur = -1;
+      subSecs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= y) cur = i; });
+      subLinks.forEach((l, i) => l.classList.toggle('is-current', i === cur));
+      if (cur >= 0) {
+        const l = subLinks[cur];
+        const box = l.parentElement;
+        if (l.offsetLeft < box.scrollLeft || l.offsetLeft + l.offsetWidth > box.scrollLeft + box.clientWidth) {
+          box.scrollTo({ left: l.offsetLeft - 16, behavior: 'smooth' });
+        }
+      }
+    };
+    markSub();
+    window.addEventListener('scroll', markSub, { passive: true });
+  }
 
   // Hero carousel
   const slider = document.querySelector('.slider');

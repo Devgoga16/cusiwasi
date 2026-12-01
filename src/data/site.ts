@@ -58,13 +58,17 @@ export const banners = [
   },
 ];
 
+// Los enlaces empiezan con "/" para que funcionen también desde la página del nido.
 export const nav = [
-  { href: '#nosotros', label: 'Nosotros' },
-  { href: '#servicios', label: 'Servicios' },
-  { href: '#galeria', label: 'Galería' },
-  { href: '#promociones', label: 'Promociones' },
-  { href: '#contacto', label: 'Contacto' },
+  { href: '/#nosotros', label: 'Nosotros' },
+  { href: '/#servicios', label: 'Servicios' },
+  { href: '/#galeria', label: 'Galería' },
+  { href: '/#promociones', label: 'Promociones' },
+  { href: '/#contacto', label: 'Contacto' },
 ];
+
+/** Página especial del nido (aparece destacada en el menú). */
+export const NIDO_URL = '/nido-voces-y-colores/';
 
 type Color = 'c' | 'y' | 't';
 

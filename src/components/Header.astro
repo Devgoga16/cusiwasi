@@ -2,18 +2,30 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import logo from '../assets/logo.png';
-import { nav, wa, MSG_EVALUACION } from '../data/site';
+import { nav, wa, MSG_EVALUACION, NIDO_URL } from '../data/site';
+
+interface Props {
+  /** Texto y mensaje del botón verde del menú (cambia en la página del nido). */
+  ctaLabel?: string;
+  ctaMessage?: string;
+}
+const { ctaLabel = 'Agenda tu evaluación', ctaMessage = MSG_EVALUACION } = Astro.props;
+const onNido = Astro.url.pathname.startsWith(NIDO_URL.replace(/\/$/, ''));
 ---
 <header class="header" id="header">
   <div class="container header__inner">
-    <a href="#inicio" class="brand" aria-label="Cusiwasi, ir al inicio">
+    <a href="/#inicio" class="brand" aria-label="Cusiwasi, ir al inicio">
       <Image src={logo} alt="" width={88} height={88} loading="eager" />
       <span class="brand__name">Cusiwasi</span>
     </a>
     <nav class="nav" id="nav" aria-label="Principal">
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-      <a class="btn btn--wa nav__cta" href={wa(MSG_EVALUACION)} target="_blank" rel="noopener">
-        <Icon name="wa" /> Agenda tu evaluación
+      <a class:list={['nav__nido', { 'is-current': onNido }]} href={NIDO_URL} aria-current={onNido ? 'page' : undefined}>
+        <span class="nav__nido-badge">Nuevo</span>
+        <span class="nav__nido-name">Nido <b>Voces <i>&amp;</i> Colores</b></span>
+      </a>
+      <a class="btn btn--wa nav__cta" href={wa(ctaMessage)} target="_blank" rel="noopener">
+        <Icon name="wa" /> {ctaLabel}
       </a>
     </nav>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>

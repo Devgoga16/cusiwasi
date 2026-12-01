@@ -1,0 +1,24 @@
+---
+// Pantalla de carga: el logo se "arma" por piezas al abrir o recargar la página.
+// Cada pieza es el mismo PNG recortado con clip-path, así el resultado final
+// es idéntico al logo original. Se oculta desde main.js cuando la página cargó.
+import { getImage } from 'astro:assets';
+import logo from '../assets/logo.png';
+
+const img = await getImage({ src: logo, width: 320, format: 'webp' });
+const pieces = ['left', 'right', 'roof', 'base', 'eye-l', 'eye-r', 'smile'];
+---
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash__inner">
+    <div class="splash__logo">
+      {pieces.map((p) => (
+        <img class={`splash__piece splash__piece--${p}`} src={img.src} alt="" width="160" height="160" decoding="sync" />
+      ))}
+    </div>
+    <span class="splash__name">Cusiwasi</span>
+  </div>
+</div>
+<script is:inline>
+  // Si el usuario prefiere menos movimiento, no mostramos el splash.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('splash').remove();
+</script>

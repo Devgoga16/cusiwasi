@@ -1,0 +1,217 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import Wave from '../components/Wave.astro';
+import fotoNido from '../assets/banners/voces-colores-movil.jpg';
+import { wa, site } from '../data/site';
+import { nido, pilares, salas, rutina, horarios, incluye, galeriaNido, faqs } from '../data/nido';
+
+// Colorea cada letra del nombre como en el logo de Voces y Colores.
+const palette = ['o', 't', 'y', 'o', 't', 'y', 'o'];
+const letters = (word: string, offset = 0) =>
+  [...word].map((ch, i) => ({ ch, c: palette[(i + offset) % palette.length] }));
+
+const subnav = [
+  { href: '#propuesta', label: 'Propuesta' },
+  { href: '#salas', label: 'Salas' },
+  { href: '#rutina', label: 'Un día en el nido' },
+  { href: '#horarios', label: 'Horarios' },
+  { href: '#preguntas', label: 'Preguntas' },
+];
+---
+<BaseLayout title={nido.title} description={nido.description}>
+  <Header ctaLabel="Agenda tu visita" ctaMessage={nido.whatsappMsg} />
+  <main class="vc">
+    <!-- Hero -->
+    <section class="vc-hero" id="inicio-nido">
+      <div class="vc-hero__deco" aria-hidden="true">
+        <span class="vc-blob vc-blob--o"></span>
+        <span class="vc-blob vc-blob--t"></span>
+        <span class="vc-blob vc-blob--y"></span>
+      </div>
+      <div class="container vc-hero__grid">
+        <div class="vc-hero__copy reveal">
+          <span class="vc-pill">✨ El nido de Cusiwasi</span>
+          <p class="vc-wordmark" aria-label={nido.fullName}>
+            <span class="vc-wordmark__small" aria-hidden="true">Nido</span>
+            <span aria-hidden="true">{letters('Voces').map((l) => <span class={`vc-c--${l.c}`}>{l.ch}</span>)}<span class="vc-amp">&amp;</span></span>
+            <span aria-hidden="true">{letters('Colores', 1).map((l) => <span class={`vc-c--${l.c}`}>{l.ch}</span>)}</span>
+          </p>
+          <h1>{nido.tagline}</h1>
+          <p class="vc-lead">{nido.intro}</p>
+          <ul class="vc-chips">
+            {nido.chips.map((c) => <li>{c}</li>)}
+          </ul>
+          <div class="vc-hero__ctas">
+            <a class="btn btn--wa btn--lg" href={wa(nido.whatsappMsg)} target="_blank" rel="noopener">
+              <Icon name="wa" /> Agenda tu visita
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#salas">Conoce las salas</a>
+          </div>
+        </div>
+        <div class="vc-hero__media reveal">
+          <div class="vc-hero__frame">
+            <Image src={fotoNido} alt="Maestra del Nido Voces y Colores acompañando a dos niños mientras exploran" widths={[480, 720, 1080]} sizes="(max-width: 900px) 90vw, 480px" loading="eager" />
+          </div>
+          <div class="vc-sticker vc-sticker--1"><b>1 a 4</b><small>años</small></div>
+          <div class="vc-sticker vc-sticker--2">🌿 Materiales naturales</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sub-menú de la página -->
+    <nav class="vc-subnav" aria-label="Secciones del nido">
+      <div class="container vc-subnav__inner">
+        {subnav.map((s) => <a href={s.href}>{s.label}</a>)}
+      </div>
+    </nav>
+
+    <!-- Propuesta -->
+    <section class="vc-section" id="propuesta">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker vc-kicker">Nuestra propuesta</span>
+          <h2>Un nido pensado para que crezcan felices y seguros</h2>
+          <p>Combinamos el cariño de un nido con la experiencia de un centro de desarrollo infantil.</p>
+        </div>
+        <div class="vc-pilares">
+          {pilares.map((p) => (
+            <article class={`vc-pilar vc-pilar--${p.color} reveal`}>
+              <span class="vc-pilar__ico">{p.icon}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Salas -->
+    <section class="vc-section vc-section--tint" id="salas">
+      <Wave position="top" class="wave--vc" />
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker vc-kicker">Salas por edad</span>
+          <h2>Cada etapa tiene su espacio</h2>
+          <p>Agrupamos a los peques por edad para acompañar lo que necesitan en cada momento.</p>
+        </div>
+        <div class="vc-salas">
+          {salas.map((s) => (
+            <article class={`vc-sala vc-sala--${s.color} reveal`}>
+              <div class="vc-sala__top">
+                <span class="vc-sala__ico">{s.icon}</span>
+                <span class="vc-sala__age">{s.age}</span>
+              </div>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+              <ul>
+                {s.focus.map((f) => <li>{f}</li>)}
+              </ul>
+              <a class="vc-sala__link" href={wa(`Hola, quisiera información sobre la ${s.name} (${s.age}) del Nido Voces y Colores.`)} target="_blank" rel="noopener">Consultar vacantes →</a>
+            </article>
+          ))}
+        </div>
+      </div>
+      <Wave position="bottom" class="wave--vc-bottom" />
+    </section>
+
+    <!-- Un día en el nido -->
+    <section class="vc-section" id="rutina">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker vc-kicker">Un día en el nido</span>
+          <h2>Rutinas que les dan seguridad</h2>
+          <p>Una jornada predecible y llena de experiencias, con tiempos para jugar, aprender y descansar.</p>
+        </div>
+        <ol class="vc-rutina">
+          {rutina.map((r) => (
+            <li class="reveal">
+              <span class="vc-rutina__ico">{r.icon}</span>
+              <time>{r.time}</time>
+              <span>{r.title}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Horarios + qué incluye -->
+    <section class="vc-section vc-section--tight" id="horarios">
+      <div class="container vc-horarios">
+        <div class="vc-card reveal">
+          <span class="kicker vc-kicker">Horarios</span>
+          <h2>Horarios y modalidad</h2>
+          <dl class="vc-dl">
+            {horarios.map((h) => (
+              <div><dt>{h.label}</dt><dd>{h.value}</dd></div>
+            ))}
+          </dl>
+          <a class="btn btn--wa" href={wa(nido.infoMsg)} target="_blank" rel="noopener"><Icon name="wa" /> Pedir precios y vacantes</a>
+        </div>
+        <div class="vc-card vc-card--color reveal">
+          <span class="kicker vc-kicker vc-kicker--light">Incluye</span>
+          <h2>¿Qué incluye?</h2>
+          <ul class="vc-checks">
+            {incluye.map((i) => <li>{i}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="vc-section vc-section--tight" id="galeria-nido">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="kicker vc-kicker">Nuestros ambientes</span>
+            <h2>Espacios para explorar</h2>
+          </div>
+          <a class="btn btn--ghost" href={site.social.instagram} target="_blank" rel="noopener"><Icon name="ig" /> Ver más en Instagram</a>
+        </div>
+        <div class="vc-galeria">
+          {galeriaNido.map((g) => <div class={`photo ${g.cls} reveal`}><span>📸 {g.label}</span></div>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section class="vc-section vc-section--tint" id="preguntas">
+      <Wave position="top" class="wave--vc" />
+      <div class="container vc-faq-wrap">
+        <div class="section-head reveal">
+          <span class="kicker vc-kicker">Preguntas frecuentes</span>
+          <h2>Resolvemos tus dudas</h2>
+        </div>
+        <div class="vc-faq">
+          {faqs.map((f, i) => (
+            <details class="reveal" open={i === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="vc-cta">
+      <div class="container">
+        <div class="vc-cta__box reveal">
+          <div>
+            <h2>Ven a conocernos 💛</h2>
+            <p>Agenda una visita, recorre las salas y conversa con nuestras maestras.</p>
+            <p class="vc-cta__addr"><Icon name="pin" /> {nido.address}</p>
+          </div>
+          <div class="vc-cta__actions">
+            <a class="btn btn--yellow btn--lg" href={wa(nido.whatsappMsg)} target="_blank" rel="noopener"><Icon name="wa" /> Agenda tu visita</a>
+            <a class="vc-cta__map" href={site.local.link} target="_blank" rel="noopener">{site.local.linkLabel}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer waMessage={nido.whatsappMsg} />
+</BaseLayout>
