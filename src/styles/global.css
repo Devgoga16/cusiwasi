@@ -242,8 +242,8 @@ h3{font-size:1.25rem;font-weight:700}
 .contact__ico{width:48px;height:48px;border-radius:14px;background:var(--wa);display:grid;place-items:center;color:#fff}
 .contact__ico .ico{width:24px;height:24px}
 .contact__ico--y{background:var(--yellow);color:var(--navy)}
-.locales{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.4rem}
-.local{border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:1.1rem}
+
+.local{margin-top:1.4rem;border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:1.1rem}
 .local h3{color:#fff;font-size:1.08rem}
 .local p{opacity:.78;font-size:.93rem;margin:.3rem 0 .5rem}
 .local a{color:var(--yellow);font-weight:800;font-size:.93rem}
@@ -306,7 +306,7 @@ h3{font-size:1.25rem;font-weight:700}
   .hero__deco .dot{display:none}
 }
 @media (max-width:560px){
-  .cards,.signs__grid,.checks,.locales{grid-template-columns:1fr}
+  .cards,.signs__grid,.checks{grid-template-columns:1fr}
   .hero__ctas .btn{width:100%}
   .float-card{font-size:.82rem;padding:.5rem .8rem .5rem .5rem}
   .fc-ico{width:34px;height:34px;font-size:1.05rem}

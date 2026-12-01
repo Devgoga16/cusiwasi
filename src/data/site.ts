@@ -16,20 +16,12 @@ export const site = {
     instagram: 'https://www.instagram.com/CUSIWASI.PERU/',
     tiktok: 'https://www.tiktok.com/@cusiwasi',
   },
-  locales: [
-    {
-      name: 'Local Los Olivos',
-      address: 'Av. Próceres de Huandoy Mz D Lt 2, Los Olivos, Lima',
-      link: 'https://goo.gl/maps/VcPTG7HpNBuK2YQs9',
-      linkLabel: 'Cómo llegar →',
-    },
-    {
-      name: 'Local Comas',
-      address: 'Escríbenos para indicarte la dirección exacta.',
-      waMessage: 'Hola Cusiwasi, ¿me pueden dar la dirección del local de Comas?',
-      linkLabel: 'Pedir ubicación →',
-    },
-  ],
+  local: {
+    name: 'Nuestro local en Los Olivos',
+    address: 'Av. Próceres de Huandoy Mz D Lt 2, Los Olivos, Lima',
+    link: 'https://goo.gl/maps/VcPTG7HpNBuK2YQs9',
+    linkLabel: 'Cómo llegar →',
+  },
   mapEmbed:
     'https://www.google.com/maps?q=Av.+Pr%C3%B3ceres+de+Huandoy,+Los+Olivos,+Lima&output=embed',
 } as const;

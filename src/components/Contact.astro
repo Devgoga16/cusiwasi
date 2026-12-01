@@ -20,14 +20,10 @@ import { site, wa } from '../data/site';
         <span><small>Celular</small><b>{site.phoneDisplay}</b></span>
       </a>
 
-      <div class="locales">
-        {site.locales.map((l) => (
-          <div class="local">
-            <h3>📍 {l.name}</h3>
-            <p>{l.address}</p>
-            <a href={'link' in l ? l.link : wa(l.waMessage)} target="_blank" rel="noopener">{l.linkLabel}</a>
-          </div>
-        ))}
+      <div class="local">
+        <h3>📍 {site.local.name}</h3>
+        <p>{site.local.address}</p>
+        <a href={site.local.link} target="_blank" rel="noopener">{site.local.linkLabel}</a>
       </div>
 
       <div class="socials">
