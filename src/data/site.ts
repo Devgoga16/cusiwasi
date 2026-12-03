@@ -45,14 +45,26 @@ export const MSG_EVALUACION = 'Hola Cusiwasi, quiero agendar una evaluación par
 export const banners = [
   {
     title: 'Pequeños pasos, grandes resultados',
-    cta: 'Agenda tu visita',
-    waMessage: 'Hola Cusiwasi, quiero agendar una visita.',
+    // La frase en líneas (con su tamaño) y los colores del logo, palabra por palabra.
+    lines: [
+      { text: 'Pequeños pasos,', size: 88 },
+      { text: 'grandes resultados', size: 80 },
+    ],
+    colors: ['#EA6063', '#4DB3A2', '#F7B900'],
+    cta: 'Agenda tu consulta',
+    waMessage: 'Hola Cusiwasi, quiero agendar una consulta.',
     desktop: cusiwasiDesktop,
     mobile: cusiwasiMovil,
     alt: 'Terapeuta de Cusiwasi trabajando con un niño en una sesión',
   },
   {
     title: 'El primer espacio donde se sienten seguros para explorar',
+    lines: [
+      { text: 'El primer espacio', size: 84 },
+      { text: 'donde se sienten seguros', size: 64 },
+      { text: 'para explorar', size: 84 },
+    ],
+    colors: ['#C85A2C', '#2F8787', '#D4920F'],
     cta: 'Agenda tu visita',
     waMessage: 'Hola, quiero agendar una visita al Nido Voces y Colores.',
     waNumber: NIDO_WHATSAPP,

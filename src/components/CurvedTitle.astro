@@ -1,0 +1,37 @@
+---
+// Frase del banner en curva, con una palabra de cada color del logo.
+// El texto real va en .sr-only para buscadores y lectores de pantalla.
+interface Props {
+  id: string;
+  lines: { text: string; size: number }[];
+  colors: readonly string[];
+}
+const { id, lines, colors } = Astro.props;
+const BEND = 92; // cuánto se curva la línea
+
+let y = 40;
+let n = 0;
+const rows = lines.map((line) => {
+  y += line.size * 1.04;
+  return {
+    size: line.size,
+    d: `M-60 ${y} Q400 ${y - BEND * 2} 860 ${y}`,
+    words: line.text.split(' ').map((text) => ({ text, color: colors[n % colors.length], i: n++ })),
+  };
+});
+const height = Math.round(y + 34);
+const swoosh = `M210 ${y + 2} Q400 ${y - 66} 590 ${y + 2}`;
+---
+<svg class="curved" viewBox={`0 0 800 ${height}`} aria-hidden="true" focusable="false">
+  <defs>
+    {rows.map((r, i) => <path id={`${id}-${i}`} d={r.d} />)}
+  </defs>
+  {rows.map((r, i) => (
+    <text font-size={r.size} text-anchor="middle">
+      <textPath href={`#${id}-${i}`} startOffset="50%">{r.words.map((w, k) => (
+        <tspan class="curved__word" fill={w.color} style={`--i:${w.i}`}>{k ? ` ${w.text}` : w.text}</tspan>
+      ))}</textPath>
+    </text>
+  ))}
+  <path class="curved__swoosh" d={swoosh} pathLength="1" stroke={colors[2]} />
+</svg>
