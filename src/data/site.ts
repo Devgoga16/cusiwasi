@@ -121,11 +121,3 @@ export const steps = [
   { color: 'c', title: 'Avanzamos en equipo', text: 'Familia y terapeutas acompañando cada pequeño logro.' },
 ] as const;
 
-// Reemplaza `src` por fotos reales (p. ej. importadas desde src/assets/galeria/).
-export const gallery = [
-  { label: 'Sesión de terapia', cls: 'photo--a' },
-  { label: 'Nido', cls: 'photo--b' },
-  { label: 'Taller al aire libre', cls: 'photo--c' },
-  { label: 'Acompañamiento temprano', cls: 'photo--d' },
-  { label: 'Nuestros ambientes', cls: 'photo--e' },
-];

@@ -1,12 +1,20 @@
 ---
-// Para usar una foto real: importa la imagen y usa <Image> dentro de .photo
+import { Image } from 'astro:assets';
+import equipo from '../assets/equipo.jpg';
+import { hasTeam } from '../data/equipo';
+import { NIDO_URL } from '../data/site';
 ---
 <section class="about" id="nosotros">
   <div class="container about__grid">
     <div class="about__media reveal">
-      <div class="photo photo--tall">
-        <span>📸 Foto del equipo Cusiwasi</span>
-      </div>
+      <Image
+        class="about__photo"
+        src={equipo}
+        alt="Equipo de Cusiwasi y del Nido Voces y Colores posando juntos con sus uniformes"
+        widths={[480, 800, 1264]}
+        sizes="(max-width: 900px) calc(100vw - 32px), 620px"
+        quality={82}
+      />
       <div class="about__badge">
         <b>Cusi + Wasi</b>
         <small>“Casa feliz” en quechua</small>
@@ -23,6 +31,12 @@
         <li>Local en Los Olivos, Lima Norte</li>
         <li>Desde bebés de 3 meses hasta la etapa escolar</li>
       </ul>
+      {(hasTeam('cusiwasi') || hasTeam('nido')) && (
+        <div class="about__teams">
+          {hasTeam('cusiwasi') && <a class="btn btn--ghost" href="#equipo">Equipo Cusiwasi</a>}
+          {hasTeam('nido') && <a class="btn btn--ghost" href={`${NIDO_URL}#equipo`}>Equipo Nido Voces &amp; Colores</a>}
+        </div>
+      )}
     </div>
   </div>
 </section>

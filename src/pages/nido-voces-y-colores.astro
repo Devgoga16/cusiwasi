@@ -5,6 +5,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import Wave from '../components/Wave.astro';
+import Team from '../components/Team.astro';
+import { hasTeam } from '../data/equipo';
 import { wa } from '../data/site';
 import { nido, objetivo, info, metodologia, corrientes, aula, beneficios, inversion } from '../data/nido';
 
@@ -28,6 +30,7 @@ const subnav = [
   { href: '#informacion', label: 'Información' },
   { href: '#metodologia', label: 'Metodología' },
   { href: '#aulas', label: 'Nuestras aulas' },
+  ...(hasTeam('nido') ? [{ href: '#equipo', label: 'Equipo' }] : []),
   { href: '#beneficios', label: 'Beneficios' },
   { href: '#inversion', label: 'Inversión' },
 ];
@@ -157,6 +160,16 @@ const subnav = [
         </div>
       </div>
     </section>
+
+    <!-- Equipo -->
+    <Team
+      team="nido"
+      title="Quienes acompañan a tu peque cada día"
+      text="Conoce al equipo del Nido Voces y Colores."
+      groupAlt="Equipo del Nido Voces y Colores con su uniforme"
+      ctaLabel="Agenda tu visita"
+      ctaHref={waNido(nido.whatsappMsg)}
+    />
 
     <!-- Beneficios -->
     <section class="vc-section" id="beneficios">

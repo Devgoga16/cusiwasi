@@ -1,0 +1,59 @@
+---
+// Equipo: foto grupal + tarjetas. Si la carpeta está vacía, no se muestra nada.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { getTeam, type TeamId } from '../data/equipo';
+
+interface Props {
+  team: TeamId;
+  title: string;
+  text: string;
+  groupAlt: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+const { team, title, text, groupAlt, ctaLabel, ctaHref } = Astro.props;
+const { group, members } = getTeam(team);
+const isNido = team === 'nido';
+---
+{(group || members.length > 0) && (
+  <section class:list={['team', `team--${team}`]} id="equipo">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class:list={['kicker', { 'vc-kicker': isNido }]}>Nuestro equipo</span>
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+
+      {group && (
+        <div class="team__group reveal">
+          <Image
+            src={group}
+            alt={groupAlt}
+            widths={[480, 800, 1200, 1600].filter((w) => w < group.width).concat(Math.min(group.width, 1920))}
+            sizes="(max-width: 900px) calc(100vw - 32px), 960px"
+            quality={82}
+          />
+        </div>
+      )}
+
+      {members.length > 0 && (
+        <ul class="team__list" aria-label={title} tabindex="0">
+          {members.map((m) => (
+            <li class="member reveal">
+              <div class="member__photo">
+                <Image src={m.photo} alt={`Foto de ${m.name}`} widths={[360, 560, 800]} sizes="(max-width: 560px) 92vw, 370px" quality={80} />
+              </div>
+              <h3>{m.name}</h3>
+              {m.role && <p>{m.role}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div class="team__cta reveal">
+        <a class="btn btn--wa btn--lg" href={ctaHref} target="_blank" rel="noopener"><Icon name="wa" /> {ctaLabel}</a>
+      </div>
+    </div>
+  </section>
+)}

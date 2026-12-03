@@ -1,6 +1,20 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { gallery, site } from '../data/site';
+import { site } from '../data/site';
+import terapia from '../assets/galeria/terapia.png';
+import nido from '../assets/galeria/nido.png';
+import temprano from '../assets/galeria/temprano.jpeg';
+import taller from '../assets/galeria/taller.jpg';
+import ambientes from '../assets/galeria/ambientes.png';
+
+const fotos = [
+  { id: 'terapia', src: terapia, label: 'Sesión de terapia', alt: 'Terapeuta de Cusiwasi mostrando láminas a una niña durante una sesión' },
+  { id: 'nido', src: nido, label: 'Nido', alt: 'Niñas y niños, algunos con traje de chef, preparando frutas en la mesa' },
+  { id: 'temprano', src: temprano, label: 'Acompañamiento temprano', alt: 'Dos niños exploran arena y piedras junto a una adulta que los acompaña' },
+  { id: 'taller', src: taller, label: 'Taller al aire libre', alt: 'Una adulta y varios niños explorando hojas en un jardín' },
+  { id: 'ambientes', src: ambientes, label: 'Nuestros ambientes', alt: 'Aula con estantes de madera, materiales de juego y mesa blanca' },
+];
 ---
 <section class="gallery" id="galeria">
   <div class="container">
@@ -14,7 +28,12 @@ import { gallery, site } from '../data/site';
       </a>
     </div>
     <div class="gallery__grid">
-      {gallery.map((g) => <div class={`photo ${g.cls} reveal`}><span>📸 {g.label}</span></div>)}
+      {fotos.map((f) => (
+        <figure class={`shot shot--${f.id} reveal`}>
+          <Image src={f.src} alt={f.alt} widths={[400, 700, 1080]} sizes="(max-width: 900px) calc(100vw - 32px), 680px" quality={80} />
+          <figcaption>{f.label}</figcaption>
+        </figure>
+      ))}
     </div>
   </div>
 </section>
