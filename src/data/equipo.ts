@@ -6,6 +6,10 @@ import type { ImageMetadata } from 'astro';
 //   Ana Torres - Terapeuta de lenguaje.jpg  → nombre y cargo
 //   01 Ana Torres.jpg                       → el número inicial define el orden
 
+// Fotos individuales ocultas: solo se publica la foto grupal.
+// Para volver a mostrarlas: cambia a true y en el glob de abajo usa '*' en vez de 'grupal'.
+const SHOW_MEMBERS = false;
+
 export type TeamId = 'cusiwasi' | 'nido';
 
 export interface Member {
@@ -19,7 +23,7 @@ export interface Member {
 const overrides: Record<string, { name?: string; role?: string; order?: number }> = {};
 
 const files = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/equipo/*/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  '../assets/equipo/*/grupal.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
   { eager: true },
 );
 
@@ -45,6 +49,7 @@ export function getTeam(team: TeamId): { group?: ImageMetadata; members: Member[
       group = mod.default;
       continue;
     }
+    if (!SHOW_MEMBERS) continue;
     const [, num, rest] = file.match(/^(?:(\d+)[\s._-]+)?(.+)$/) ?? [];
     const [name, ...role] = (rest ?? file).split(/\s+[-–]\s+/);
     const fix = overrides[`${team}/${file}`] ?? {};

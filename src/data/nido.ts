@@ -8,13 +8,13 @@ export const nido = {
   fullName: 'Nido Voces y Colores',
   title: 'Nido Voces y Colores 2027 | Nido para niños de 1 a 4 años en Los Olivos y Surco',
   description:
-    'Nido Voces y Colores: programa 2027 para niñas y niños de 1 a 4 años, inspirado en Montessori, Reggio Emilia y Pikler. Inicio en marzo 2027, sedes Los Olivos y Surco. Agenda tu visita.',
+    'Nido Voces y Colores: programa 2027 para niñas y niños de 1 a 4 años, inspirado en Montessori, Reggio Emilia y Pikler. Inicio en marzo 2027, sedes Los Olivos y Surco (próximamente). Agenda tu visita.',
   year: '2027',
   slogan: 'Voces que crean y construyen el mundo',
   tagline: 'El primer espacio donde se sienten seguros para explorar',
   intro:
     'Experiencias vivenciales que impulsan la socialización, la imaginación y la creatividad de tu peque, en aulas pensadas para explorar con libertad.',
-  chips: ['1 a 4 años', 'Inicio: marzo 2027', 'Sedes Los Olivos y Surco'],
+  chips: ['1 a 4 años', 'Inicio: marzo 2027', 'Sedes Los Olivos y Surco (próximamente)'],
   whatsapp: NIDO_WHATSAPP,
   whatsappMsg: 'Hola, quiero agendar una visita al Nido Voces y Colores.',
   infoMsg: 'Hola, quisiera información sobre la inscripción al Nido Voces y Colores 2027.',
