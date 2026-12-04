@@ -30,7 +30,7 @@ const fotos = [
     <div class="gallery__grid">
       {fotos.map((f) => (
         <figure class={`shot shot--${f.id} reveal`}>
-          <Image src={f.src} alt={f.alt} widths={[400, 700, 1080]} sizes="(max-width: 900px) calc(100vw - 32px), 680px" quality={80} />
+          <Image src={f.src} alt={f.alt} widths={[400, 700, 1000]} sizes="(max-width: 900px) calc(100vw - 32px), 680px" quality={72} />
           <figcaption>{f.label}</figcaption>
         </figure>
       ))}

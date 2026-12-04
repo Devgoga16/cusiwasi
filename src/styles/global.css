@@ -761,3 +761,10 @@ h3{font-size:1.25rem;font-weight:700}
 .brand--footer .brand__name,.footer__link{color:var(--dark)}
 .footer__copy{opacity:1}
 #promociones{scroll-margin-top:24px}
+
+/* ===== Página 404 ===== */
+.notfound{background:var(--cream);min-height:calc(100vh - 128px);padding:150px 0 100px;text-align:center}
+.notfound__code{display:block;font-family:var(--font-h);font-weight:800;font-size:clamp(5rem,16vw,9rem);line-height:1;color:var(--coral);opacity:.9}
+.notfound h1{margin:.6rem 0 .6rem;font-size:clamp(1.8rem,4vw,2.6rem)}
+.notfound p{color:var(--muted);margin-bottom:2rem}
+.notfound__links{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}

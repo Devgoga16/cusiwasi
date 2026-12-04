@@ -12,8 +12,15 @@ import Promo from '../components/Promo.astro';
 import Gallery from '../components/Gallery.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import { getImage } from 'astro:assets';
+import { homeSchema } from '../data/seo';
+import fotoCentro from '../assets/banners/cusiwasi-desktop.jpg';
+
+const base = Astro.site ?? new URL(Astro.url.origin);
+const foto = await getImage({ src: fotoCentro, width: 1200, format: 'jpg' });
+const schema = homeSchema(base, new URL(foto.src, base).href);
 ---
-<BaseLayout>
+<BaseLayout schema={schema}>
   <Header />
   <main>
     <Hero />

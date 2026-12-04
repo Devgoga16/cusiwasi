@@ -50,7 +50,9 @@ const slides = await Promise.all(
         <div class="slide__content">
           <div class="container">
             <div class="slide__copy">
-              {i === 0 ? <h1 class="sr-only">{s.title}</h1> : <h2 class="sr-only">{s.title}</h2>}
+              {i === 0
+                ? <h1 class="sr-only">Cusiwasi, centro de terapias y desarrollo infantil en Los Olivos: {s.title}</h1>
+                : <h2 class="sr-only">{s.title}</h2>}
               <CurvedTitle id={`frase-${i}`} lines={s.lines} colors={s.colors} />
               <a class="btn btn--wa btn--lg" href={wa(s.waMessage, s.waNumber)} target="_blank" rel="noopener">
                 <Icon name="wa" /> {s.cta}

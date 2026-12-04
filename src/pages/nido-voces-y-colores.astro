@@ -8,6 +8,8 @@ import Wave from '../components/Wave.astro';
 import Team from '../components/Team.astro';
 import { hasTeam } from '../data/equipo';
 import { wa } from '../data/site';
+import { nidoSchema } from '../data/seo';
+import { getImage } from 'astro:assets';
 import { nido, objetivo, info, metodologia, corrientes, aula, beneficios, inversion } from '../data/nido';
 
 import logoVC from '../assets/nido/logo-voces-colores.png';
@@ -19,6 +21,11 @@ import fotoAula2 from '../assets/nido/aula-2.jpg';
 import fotoArenero from '../assets/nido/arenero.jpg';
 import fotoSensorial from '../assets/nido/juego-sensorial.jpg';
 import fotoArte from '../assets/nido/arte.jpg';
+
+const base = Astro.site ?? new URL(Astro.url.origin);
+const pageUrl = new URL(Astro.url.pathname, base).href;
+const fotoSchema = await getImage({ src: fotoHero, width: 1200, format: 'jpg' });
+const schema = nidoSchema(base, pageUrl, new URL(fotoSchema.src, base).href);
 
 const waNido = (msg: string) => wa(msg, nido.whatsapp);
 
@@ -35,7 +42,7 @@ const subnav = [
   { href: '#inversion', label: 'Inversión' },
 ];
 ---
-<BaseLayout title={nido.title} description={nido.description}>
+<BaseLayout title={nido.title} description={nido.description} image={fotoHero} imageAlt="Maestra del Nido Voces y Colores jugando con bloques de madera junto a niños" schema={schema}>
   <Header ctaLabel="Agenda tu visita" ctaMessage={nido.whatsappMsg} ctaNumber={nido.whatsapp} />
   <main class="vc">
     <!-- Hero -->
@@ -52,7 +59,7 @@ const subnav = [
             <span><span class="vc-c--y">N</span><span class="vc-c--o">i</span><span class="vc-c--t">d</span><span class="vc-c--y">o</span></span>
             <span class="vc-hero__year">{nido.year}</span>
           </p>
-          <h1>{nido.tagline}</h1>
+          <h1><span class="sr-only">{nido.fullName}, nido para niños de 1 a 4 años en Los Olivos: </span>{nido.tagline}</h1>
           <p class="vc-lead">{nido.intro}</p>
           <ul class="vc-chips">
             {nido.chips.map((c) => <li>{c}</li>)}

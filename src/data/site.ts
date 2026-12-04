@@ -8,9 +8,10 @@ import vocesMovil from '../assets/banners/voces-colores-movil.jpg';
 
 export const site = {
   name: 'Cusiwasi',
-  title: 'Cusiwasi Perú | Centro Integral de Desarrollo Infantil en Los Olivos',
+  // SEO: el título (~60 car.) y la descripción (~155 car.) son lo que Google muestra en los resultados.
+  title: 'Cusiwasi | Terapia de lenguaje y desarrollo infantil en Los Olivos',
   description:
-    'Cusiwasi es un Centro Integral de Desarrollo Infantil en Lima Norte. Terapia de lenguaje, conductual, ocupacional, de atención y concentración, acompañamiento temprano, nido y talleres. Agenda tu evaluación.',
+    'Centro de desarrollo infantil en Los Olivos, Lima Norte: terapia de lenguaje, conductual, ocupacional y de atención, acompañamiento temprano y nido.',
   tagline: 'Centro Integral de Desarrollo Infantil',
   whatsapp: '51977467294',
   whatsappDisplay: '977 467 294',
