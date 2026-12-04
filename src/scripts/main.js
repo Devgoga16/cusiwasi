@@ -1,9 +1,9 @@
 (() => {
   // Splash: se oculta cuando la página terminó de cargar, pero dejamos
-  // que el logo termine de armarse (≈1.9 s) para que no parpadee.
+  // que el logo termine de armarse (≈1.3 s) para que no parpadee.
   const splash = document.getElementById('splash');
   if (splash) {
-    const MIN = 1900; // ms desde que empezó a cargar la página
+    const MIN = 1300; // ms desde que empezó a cargar la página
     const hide = () => {
       setTimeout(() => {
         splash.classList.add('is-done');
@@ -138,6 +138,17 @@
     }, { passive: true });
 
     start();
+  }
+
+  // Floating WhatsApp button: hidden while the page hero (which has its own
+  // WhatsApp button) is on screen, shown once the visitor scrolls past it.
+  const waFloat = document.querySelector('.wa-float');
+  const heroEl = document.querySelector('.slider, .vc-hero');
+  if (waFloat && heroEl && 'IntersectionObserver' in window) {
+    waFloat.classList.add('is-hidden');
+    new IntersectionObserver(([e]) => waFloat.classList.toggle('is-hidden', e.isIntersecting), {
+      rootMargin: '0px 0px -35% 0px',
+    }).observe(heroEl);
   }
 
   if ('IntersectionObserver' in window) {

@@ -52,8 +52,9 @@ export const banners = [
       { text: 'grandes resultados', size: 80 },
     ],
     colors: ['#EA6063', '#4DB3A2', '#F7B900'],
-    cta: 'Agenda tu consulta',
-    waMessage: 'Hola Cusiwasi, quiero agendar una consulta.',
+    // Misma acción principal que el menú: "Agenda tu evaluación".
+    cta: 'Agenda tu evaluación',
+    waMessage: MSG_EVALUACION,
     desktop: cusiwasiDesktop,
     mobile: cusiwasiMovil,
     alt: 'Terapeuta de Cusiwasi trabajando con un niño en una sesión',

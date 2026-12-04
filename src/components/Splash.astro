@@ -19,6 +19,12 @@ const pieces = ['left', 'right', 'roof', 'base', 'eye-l', 'eye-r', 'smile'];
   </div>
 </div>
 <script is:inline>
-  // Si el usuario prefiere menos movimiento, no mostramos el splash.
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('splash').remove();
+  // El splash se muestra sólo la primera vez en cada visita (pestaña), y nunca
+  // si el usuario prefiere menos movimiento.
+  (function () {
+    var el = document.getElementById('splash');
+    var seen = false;
+    try { seen = sessionStorage.getItem('cw-splash') === '1'; sessionStorage.setItem('cw-splash', '1'); } catch (e) {}
+    if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) el.remove();
+  })();
 </script>
