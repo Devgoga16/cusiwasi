@@ -1,0 +1,47 @@
+---
+// Aviso de promoción que aparece al abrir la página de inicio.
+// Se muestra una sola vez por visita (pestaña) y se cierra con la X,
+// con "Ahora no", con la tecla Esc o tocando fuera del aviso.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { wa } from '../data/site';
+import foto from '../assets/galeria/terapia.png';
+---
+<dialog class="promo-pop" id="promo-pop" aria-labelledby="promo-pop-title">
+  <div class="promo-pop__box">
+    <button class="promo-pop__close" type="button" aria-label="Cerrar aviso" data-close>×</button>
+    <div class="promo-pop__media">
+      <Image src={foto} alt="Terapeuta de Cusiwasi trabajando con una niña con tarjetas de imágenes" widths={[400, 700]} sizes="(max-width: 640px) 92vw, 340px" quality={72} />
+    </div>
+    <div class="promo-pop__copy">
+      <span class="promo-pop__badge">¡Promoción!</span>
+      <h2 id="promo-pop-title">
+        <span class="c">Tenemos una</span> <span class="t">promoción</span> <span>para tu peque</span>
+      </h2>
+      <p>Precios especiales en la <b>evaluación</b> y en las <b>terapias</b>. Los cupos son limitados.</p>
+      <a class="btn btn--wa btn--lg" href={wa('Hola Cusiwasi, vi la promoción en la web. ¿Me pueden dar más información?')} target="_blank" rel="noopener" data-close>
+        <Icon name="wa" /> Pregunta por la promoción
+      </a>
+      <button class="promo-pop__later" type="button" data-close>Ahora no</button>
+    </div>
+  </div>
+</dialog>
+<script is:inline>
+  (function () {
+    var d = document.getElementById('promo-pop');
+    if (!d || typeof d.showModal !== 'function') return;
+    try { if (sessionStorage.getItem('cw-promo') === '1') return; } catch (e) {}
+    var close = function () { d.close(); };
+    d.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', close); });
+    d.addEventListener('click', function (e) { if (e.target === d) close(); });
+    var open = function () {
+      // Espera a que termine la pantalla de carga, si se está mostrando.
+      var wait = document.getElementById('splash') ? 2200 : 900;
+      setTimeout(function () {
+        d.showModal();
+        try { sessionStorage.setItem('cw-promo', '1'); } catch (e) {}
+      }, wait);
+    };
+    if (document.readyState === 'complete') open(); else addEventListener('load', open, { once: true });
+  })();
+</script>
