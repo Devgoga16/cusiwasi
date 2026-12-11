@@ -45,16 +45,12 @@ export const MSG_EVALUACION = 'Hola Cusiwasi, quiero agendar una evaluación par
 // (1920×900) y otra para celular (1080×1350). Se muestran en este orden.
 export const banners = [
   {
-    title: 'Pequeños pasos, grandes resultados',
-    // La frase en líneas (con su tamaño) y los colores del logo, palabra por palabra.
-    lines: [
-      { text: 'Pequeños pasos,', size: 88 },
-      { text: 'grandes resultados', size: 80 },
-    ],
-    colors: ['#EA6063', '#4DB3A2', '#F7B900'],
-    // Misma acción principal que el menú: "Agenda tu evaluación".
-    cta: 'Agenda tu evaluación',
-    waMessage: MSG_EVALUACION,
+    title: 'Acompañamos su desarrollo, devolvemos la calma a tu hogar',
+    // Título grande en blanco con párrafo (en lugar de la frase curva).
+    heading: 'Acompañamos su desarrollo, devolvemos la calma a tu hogar.',
+    text: 'Especialistas en terapia conductual y emocional para niños y adolescentes. Brindamos herramientas prácticas y personalizadas para que tus hijos crezcan seguros y tú tengas la tranquilidad de estar en buenas manos.',
+    cta: 'Agenda una cita',
+    waMessage: 'Hola Cusiwasi, quiero agendar una cita para mi peque.',
     desktop: cusiwasiDesktop,
     mobile: cusiwasiMovil,
     alt: 'Terapeuta de Cusiwasi trabajando con un niño en una sesión',
