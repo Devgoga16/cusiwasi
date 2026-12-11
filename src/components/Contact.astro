@@ -13,11 +13,11 @@ import { site, wa } from '../data/site';
 
       <a class="contact__row contact__row--wa" href={wa()} target="_blank" rel="noopener">
         <span class="contact__ico"><Icon name="wa" /></span>
-        <span><small>WhatsApp</small><b>{site.whatsappDisplay}</b></span>
+        <span><small>Escríbenos por WhatsApp</small><b>{site.phoneDisplay}</b></span>
       </a>
       <a class="contact__row" href={`tel:${site.phone}`}>
         <span class="contact__ico contact__ico--y"><Icon name="phone" /></span>
-        <span><small>Celular</small><b>{site.phoneDisplay}</b></span>
+        <span><small>Llámanos</small><b>{site.phoneDisplay}</b></span>
       </a>
 
       <div class="local">
@@ -33,7 +33,7 @@ import { site, wa } from '../data/site';
       </div>
     </div>
     <div class="contact__map reveal">
-      <iframe title="Mapa del local de Cusiwasi en Los Olivos" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={site.mapEmbed}></iframe>
+      <iframe title="Mapa: Centro Cusiwasi - Los Olivos" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src={site.mapEmbed}></iframe>
     </div>
   </div>
 </section>

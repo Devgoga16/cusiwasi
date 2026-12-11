@@ -13,8 +13,8 @@ export const site = {
   description:
     'Centro de desarrollo infantil en Los Olivos, Lima Norte: terapia de lenguaje, conductual, ocupacional y de atención, acompañamiento temprano y nido.',
   tagline: 'Centro Integral de Desarrollo Infantil',
-  whatsapp: '51977467294',
-  whatsappDisplay: '977 467 294',
+  // Un solo número para WhatsApp y llamadas.
+  whatsapp: '51926622410',
   phone: '+51926622410',
   phoneDisplay: '926 622 410',
   social: {
@@ -23,13 +23,14 @@ export const site = {
     tiktok: 'https://www.tiktok.com/@cusiwasi',
   },
   local: {
-    name: 'Nuestro local en Los Olivos',
+    name: 'Centro Cusiwasi - Los Olivos',
     address: 'Av. Próceres de Huandoy Mz D Lt 2, Los Olivos, Lima',
     link: 'https://goo.gl/maps/VcPTG7HpNBuK2YQs9',
     linkLabel: 'Cómo llegar →',
   },
   mapEmbed:
-    'https://www.google.com/maps?q=Av.+Pr%C3%B3ceres+de+Huandoy,+Los+Olivos,+Lima&output=embed',
+    // Ficha de Google del centro, para que el mapa muestre su nombre.
+    'https://www.google.com/maps?q=CENTRO+INTEGRAL+CUSIWASI,+Los+Olivos,+Lima&z=17&output=embed',
 } as const;
 
 /** Enlace de WhatsApp con mensaje pre-escrito. */
