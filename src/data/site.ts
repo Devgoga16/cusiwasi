@@ -129,9 +129,8 @@ export const signs = [
 ];
 
 export const steps = [
-  { color: 'c', title: 'Escríbenos', text: 'Cuéntanos por WhatsApp qué te preocupa de tu peque.' },
-  { color: 'y', title: 'Agenda la evaluación', text: 'Conocemos a tu peque para entender sus necesidades.' },
-  { color: 't', title: 'Inicia sus sesiones', text: 'Empieza a ver cambios desde las primeras sesiones.' },
-  { color: 'c', title: 'Avanzamos en equipo', text: 'Familia y terapeutas acompañando cada pequeño logro.' },
+  { color: 'y', title: 'Contáctanos', text: 'Cuéntanos por WhatsApp lo que observas en tu peque.' },
+  { color: 't', title: 'Evaluamos', text: 'Conocemos su nivel de desarrollo con una mirada integral.' },
+  { color: 'c', title: 'Plan personalizado', text: 'Terapias y programas a su medida, acompañando también a la familia.' },
 ] as const;
 
