@@ -114,9 +114,9 @@ export const primeraInfancia: Service[] = [
 ];
 
 export const highlights = [
-  { icon: '🧠', color: 'c', title: 'Terapias infantiles', text: 'Lenguaje, conductual, ocupacional y de atención y concentración.', tab: 'terapias' },
-  { icon: '👶', color: 'y', title: 'Acompañamiento temprano', text: 'Para bebés desde los 3 meses hasta los 2 años.', tab: 'temprana' },
-  { icon: '🏡', color: 't', title: 'Nido y talleres', text: 'Nido de 1 a 4 años y talleres al aire libre de 6 meses a 3 años.', tab: 'temprana' },
+  { img: 'terapias', title: 'Terapias infantiles', text: 'Lenguaje, conductual, ocupacional y de atención y concentración.', tab: 'terapias' },
+  { img: 'evaluaciones', title: 'Evaluaciones neuropsicológicas', text: 'Conocemos cómo aprende, se comunica y se relaciona tu peque para definir su plan.', wa: true },
+  { img: 'nido', title: 'Nido Voces y Colores', text: 'Nido para niños de 1 a 4 años en Los Olivos.', href: '/nido-voces-y-colores/' },
 ] as const;
 
 export const signs = [

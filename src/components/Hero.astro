@@ -1,8 +1,17 @@
 ---
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import CurvedTitle from './CurvedTitle.astro';
-import { wa, banners, highlights } from '../data/site';
+import { wa, banners, highlights, MSG_EVALUACION } from '../data/site';
+import fotoTerapias from '../assets/galeria/terapia.png';
+import fotoEvaluaciones from '../assets/banners/cusiwasi-desktop.jpg';
+import fotoNido from '../assets/nido/nido-bloques.jpg';
+
+const fotos = {
+  terapias: { src: fotoTerapias, alt: 'Terapeuta de Cusiwasi trabajando con una niña con tarjetas de imágenes', pos: 'center 30%' },
+  evaluaciones: { src: fotoEvaluaciones, alt: 'Terapeuta observando a un niño mientras arma un tablero de números', pos: '85% center' },
+  nido: { src: fotoNido, alt: 'Maestra del Nido Voces y Colores jugando con bloques de madera junto a los niños', pos: 'center' },
+};
 
 // Cada banner tiene dos imágenes: horizontal (escritorio) y vertical (celular).
 // <picture> elige cuál descargar según el ancho de la pantalla.
@@ -84,12 +93,19 @@ const slides = await Promise.all(
 
 <section class="strip">
   <div class="container strip__grid">
-    {highlights.map((h) => (
-      <a href="#servicios" data-tab={h.tab} class="strip__item reveal">
-        <span class={`strip__ico strip__ico--${h.color}`}>{h.icon}</span>
-        <h3>{h.title}</h3>
-        <p>{h.text}</p>
-      </a>
-    ))}
+    {highlights.map((h) => {
+      const f = fotos[h.img];
+      const link = 'wa' in h ? { href: wa(MSG_EVALUACION), target: '_blank', rel: 'noopener' }
+        : 'href' in h ? { href: h.href } : { href: '#servicios', 'data-tab': h.tab };
+      return (
+        <a {...link} class="strip__item reveal">
+          <Image class="strip__img" src={f.src} alt={f.alt} widths={[360, 560, 720]} sizes="(max-width: 760px) 92vw, 380px" quality={72} style={`object-position:${f.pos}`} />
+          <div class="strip__body">
+            <h3>{h.title}</h3>
+            <p>{h.text}</p>
+          </div>
+        </a>
+      );
+    })}
   </div>
 </section>

@@ -813,3 +813,9 @@ h3{font-size:1.25rem;font-weight:700}
 .vc-subnav a{min-height:44px;display:inline-flex;align-items:center}
 .vc-cta__contact a{display:inline-flex;align-items:center;min-height:44px}
 .footer__link{display:inline-block;padding:.6rem 0}
+
+/* Tarjetas de servicios con foto */
+.strip__item{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.strip__img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover}
+.strip__body{padding:1.3rem 1.5rem 1.5rem}
+@media (max-width:760px){.strip__item{padding:0}.strip__body{padding:1.1rem 1.3rem 1.3rem}}
