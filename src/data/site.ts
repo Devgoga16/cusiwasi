@@ -57,15 +57,11 @@ export const banners = [
     alt: 'Terapeuta de Cusiwasi trabajando con un niño en una sesión',
   },
   {
-    title: 'El primer espacio donde se sienten seguros para explorar',
-    lines: [
-      { text: 'El primer espacio', size: 84 },
-      { text: 'donde se sienten seguros', size: 64 },
-      { text: 'para explorar', size: 84 },
-    ],
-    colors: ['#C85A2C', '#2F8787', '#D4920F'],
-    cta: 'Agenda tu visita',
-    waMessage: 'Hola, quiero agendar una visita al Nido Voces y Colores.',
+    title: 'Donde su curiosidad guía cada descubrimiento',
+    heading: 'Donde su curiosidad guía cada descubrimiento.',
+    text: 'Acompañamos la primera infancia de 1 a 4 años respetando el ritmo único de cada niño. Nuestras maestras guían su desarrollo emocional, motor y social a través del juego libre y la exploración.',
+    cta: 'Agenda una visita guiada',
+    waMessage: 'Hola, quiero agendar una visita guiada al Nido Voces y Colores.',
     waNumber: NIDO_WHATSAPP,
     desktop: vocesDesktop,
     mobile: vocesMovil,
@@ -115,6 +111,13 @@ export const highlights = [
   { img: 'evaluaciones', title: 'Evaluaciones neuropsicológicas', text: 'Conocemos cómo aprende, se comunica y se relaciona tu peque para definir su plan.', wa: true },
   { img: 'nido', title: 'Nido Voces y Colores', text: 'Nido para niños de 1 a 4 años en Los Olivos.', href: '/nido-voces-y-colores/' },
 ] as const;
+
+// Testimonios en video (TikTok de Cusiwasi). Basta con el número del video.
+export const testimonios = [
+  { id: '7571940029149236481', title: 'Testimonio de una mamá sobre Cusiwasi' },
+  { id: '7412817329265904901', title: '¿Cómo ha ayudado la terapia de conducta a tu niño?' },
+  { id: '7263739758872956165', title: '¿Cómo ayuda la terapia conductual? El caso de Alessandro' },
+];
 
 export const signs = [
   { icon: '😤', text: 'Se frustra cuando algo no le sale y prefiere rendirse.' },

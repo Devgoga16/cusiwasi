@@ -1,0 +1,32 @@
+---
+// Testimonios en video publicados en el TikTok de Cusiwasi.
+// Los reproductores se cargan sólo cuando la persona llega a esta sección.
+import Icon from './Icon.astro';
+import { site, testimonios } from '../data/site';
+---
+<section class="testi" id="testimonios">
+  <div class="container">
+    <div class="section-head section-head--row reveal">
+      <div>
+        <span class="kicker">Testimonios</span>
+        <h2>Lo que dicen las familias</h2>
+      </div>
+      <a class="btn btn--ghost" href={site.social.tiktok} target="_blank" rel="noopener">
+        <Icon name="tt" /> Ver más en TikTok
+      </a>
+    </div>
+    <div class="testi__grid">
+      {testimonios.map((t) => (
+        <div class="testi__item reveal">
+          <iframe
+            src={`https://www.tiktok.com/player/v1/${t.id}?rel=0&description=0&music_info=0`}
+            title={t.title}
+            loading="lazy"
+            allow="encrypted-media; fullscreen; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

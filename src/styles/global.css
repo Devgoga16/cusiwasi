@@ -857,3 +857,22 @@ h3{font-size:1.25rem;font-weight:700}
   .slide--light-text .slide__title{color:var(--dark);font-size:clamp(1.7rem,7vw,2.1rem)}
   .slide--light-text .slide__text{color:var(--muted);margin-inline:auto;font-size:.98rem;margin-bottom:1.1rem}
 }
+
+/* Teaser del nido: logo 2027 y clase modelo */
+.vc-teaser__box:hover{transform:none}
+.vc-teaser__box:hover .btn--vc{transform:none}
+.vc-teaser__media{display:block}
+.vc-teaser__brand{display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem}
+.vc-teaser__brand img{width:clamp(150px,16vw,220px);height:auto}
+.vc-teaser__year{font-family:var(--font-h);font-weight:800;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1;color:var(--vc-o);background:var(--vc-o-soft);padding:.35rem .9rem .2rem;border-radius:18px;transform:rotate(-4deg)}
+.vc-teaser__actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem}
+.vc-teaser__more{font-weight:800;color:var(--vc-t);display:inline-flex;align-items:center;min-height:44px}
+.vc-teaser__more:hover{text-decoration:underline}
+
+/* Testimonios en video */
+.testi{background:#fff;padding:20px 0 90px}
+.testi__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1040px;margin:0 auto}
+.testi__item{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#111;aspect-ratio:9/16}
+.testi__item iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:900px){.testi__grid{grid-template-columns:repeat(3,minmax(240px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem}.testi__item{scroll-snap-align:center}}
+@media (max-width:600px){.testi{padding:10px 0 60px}.testi__grid{grid-template-columns:repeat(3,78vw)}}
