@@ -3,6 +3,13 @@ import { Image } from 'astro:assets';
 import equipo from '../assets/equipo.jpg';
 import { hasTeam } from '../data/equipo';
 import { NIDO_URL } from '../data/site';
+
+// Propósito, misión y visión del Centro Cusiwasi (Grupo Cusiwasi E.I.R.L.).
+const pilares = [
+  { title: 'Propósito', icon: '💛', color: 'c', text: 'Conectar al niño, la familia y la escuela en un proceso terapéutico integral que potencie el desarrollo emocional, conductual y cognitivo, respetando su individualidad y generando un impacto sostenible en su entorno.' },
+  { title: 'Misión', icon: '🌱', color: 'y', text: 'Desarrollar habilidades para la vida en niños con desafíos en su desarrollo, construyendo entornos que impulsen su autonomía y bienestar.' },
+  { title: 'Visión', icon: '🌎', color: 't', text: 'Transformar cómo el Perú comprende y acompaña a cada niño, promoviendo su inclusión y bienestar.' },
+];
 ---
 <section class="about" id="nosotros">
   <div class="container about__grid">
@@ -23,14 +30,17 @@ import { NIDO_URL } from '../data/site';
     <div class="about__copy reveal">
       <span class="kicker">Nosotros</span>
       <h2>Una casa feliz donde tu peque aprende, crece y se siente seguro</h2>
-      <p>En <b>Cusiwasi</b> somos un Centro Integral de Desarrollo Infantil. Sabemos cuánto te preocupa el desarrollo y el comportamiento de tu peque, por eso lo acompañamos con paciencia, reconociendo sus emociones y motivándolo a seguir intentándolo.</p>
-      <p>Contamos con un equipo comprometido, preparado y con mucho amor para cada sesión. Creemos que el cambio empieza en casa y en equipo: por eso trabajamos de la mano con la familia.</p>
-      <ul class="checks">
-        <li>Equipo comprometido y preparado</li>
-        <li>Trabajo en equipo con mamá, papá y el cole</li>
-        <li>Local en Los Olivos, Lima Norte</li>
-        <li>Desde bebés de 3 meses hasta la etapa escolar</li>
-      </ul>
+      <div class="mvv">
+        {pilares.map((m) => (
+          <div class={`mvv__item mvv__item--${m.color}`}>
+            <span class="mvv__ico" aria-hidden="true">{m.icon}</span>
+            <div>
+              <h3>{m.title}</h3>
+              <p>{m.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
       {(hasTeam('cusiwasi') || hasTeam('nido')) && (
         <div class="about__teams">
           {hasTeam('cusiwasi') && <a class="btn btn--ghost" href="#equipo">Equipo Cusiwasi</a>}
