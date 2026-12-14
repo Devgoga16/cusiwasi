@@ -29,7 +29,7 @@ export const info: { icon: string; label: string; value: string[]; note?: boolea
   { icon: '📅', label: 'Fecha de inicio', value: ['Marzo 2027'] },
   { icon: '🗓️', label: 'Frecuencia', value: ['3 o 5 veces por semana'], note: true },
   { icon: '⏳', label: 'Duración', value: ['10 meses'] },
-  { icon: '🕘', label: 'Horarios', value: ['8:45 a.m. a 12:30 p.m.', '8:30 a.m. a 12:45 p.m.'], note: true },
+  { icon: '🕘', label: 'Horarios', value: ['8:45 a.m. a 12:30 p.m.', '8:30 a.m. a 12:45 p.m.', '8:00 a.m. a 1:00 p.m.'], note: true },
 ];
 
 export const metodologia = [
@@ -67,11 +67,11 @@ export const beneficios: { icon: string; text: string }[] = [
 // Inversión 2027 (10 cuotas). "L, M y V" = 3 veces por semana; "L a V" = 5 veces.
 export const inversion = {
   sedes: [
-    { sede: 'Los Olivos', matricula: 'S/ 299', tres: 'S/ 459', cinco: 'S/ 609' },
+    { sede: 'Los Olivos', matricula: 'S/ 299', tres: 'S/ 449', cinco: 'S/ 590' },
     { sede: 'Surco', matricula: 'S/ 499', tres: 'S/ 759', cinco: 'S/ 949' },
   ],
   // Promoción con fecha límite: se muestra sólo hasta esa fecha (ver la página).
-  promo: { text: '30% de descuento en la matrícula', until: '2026-11-30', untilLabel: '30 de noviembre del 2026' },
+  promo: { text: '30% de descuento en la matrícula', until: '2026-12-30', untilLabel: '30 de diciembre del 2026' },
   condiciones: [
     'La inscripción al programa está sujeta a una evaluación.',
     'Para reservar una vacante es necesario realizar el pago de matrícula y primera cuota.',
@@ -80,3 +80,96 @@ export const inversion = {
     'Descuento del 10% por el pago anual anticipado.',
   ],
 };
+
+// ---------------------------------------------------------------------------
+// Programas 2027 (de los folletos "Nido 2027", "Atelier Creativo" y "Verano 2027").
+// Las promociones con fecha se muestran sólo hasta esa fecha.
+
+export type Programa = {
+  id: string;
+  name: string;
+  short: string;
+  age: string;
+  color: 'o' | 't' | 'y';
+  desc: string;
+  info: { icon: string; label: string; value: string[] }[];
+  precios?: { title: string; cols: string[]; rows: { label: string; sub?: string; values: string[] }[] };
+  promo?: { text: string; until?: string };
+  talleres?: { icon: string; name: string }[];
+  condiciones?: string[];
+  waMsg: string;
+};
+
+export const programas: Programa[] = [
+  {
+    id: 'atelier',
+    name: 'Atelier Creativo 2027',
+    short: 'Sesiones de exploración y arte para los más pequeños, desde el 4 de enero.',
+    age: '1 a 3 años',
+    color: 't',
+    desc: 'Un espacio lleno de aprendizaje y diversión donde los niños exploran, crean y comparten con otros pequeños, desarrollando habilidades fundamentales para su crecimiento.',
+    info: [
+      { icon: '🧒', label: 'Dirigido a', value: ['Niñas y niños de 1 a 3 años'] },
+      { icon: '📅', label: 'Fecha de inicio', value: ['4 de enero de 2027'] },
+      { icon: '⏱️', label: 'Duración de la sesión', value: ['60 o 90 minutos'] },
+      { icon: '🕘', label: 'Horarios', value: ['9:00 a.m. · 11:00 a.m.', '3:30 p.m. · 5:30 p.m.'] },
+    ],
+    precios: {
+      title: 'Inversión mensual',
+      cols: ['60 min', '90 min'],
+      rows: [
+        { label: '1 día por semana', sub: 'S/D', values: ['S/ 149', 'S/ 169'] },
+        { label: '2 días por semana', sub: 'M-V / M-J', values: ['S/ 229', 'S/ 289'] },
+        { label: '3 días por semana', sub: 'L-M-V / M-J-S', values: ['S/ 299', 'S/ 379'] },
+      ],
+    },
+    promo: { text: 'Preventa: inscribe a tu peque hoy y obtén un 10% de descuento exclusivo' },
+    condiciones: [
+      'La inscripción al programa está sujeta a una evaluación.',
+      'Las sesiones no son recuperables.',
+      'Una vez hecho el abono, no hay reembolso.',
+    ],
+    waMsg: 'Hola, quisiera información sobre el Atelier Creativo 2027 del Nido Voces y Colores.',
+  },
+  {
+    id: 'verano',
+    name: 'Verano Colorido 2027',
+    short: 'Taller de verano con ocho ateliers para explorar, crear y jugar.',
+    age: '2 a 4 años',
+    color: 'y',
+    desc: 'Concebimos el verano como un laboratorio de asombro y libertad. Nuestros talleres son ateliers vivos donde la materia —la tierra, los pigmentos, la luz, el volumen y las texturas— invita a los niños y niñas a investigar, habitar el juego y dar forma a sus ideas. Respetamos los ritmos, preguntas y formas únicas de mirar el mundo que emergen en cada etapa del desarrollo, ofreciendo provocaciones abiertas para que cada infancia despliegue su propio lenguaje creador.',
+    info: [
+      { icon: '🧒', label: 'Dirigido a', value: ['Niñas y niños de 2 a 4 años'] },
+      { icon: '📅', label: 'Fechas', value: ['Del lunes 4 de enero', 'al viernes 19 de febrero de 2027'] },
+      { icon: '⏳', label: 'Duración', value: ['7 semanas'] },
+      { icon: '🗓️', label: 'Frecuencia', value: ['2 o 3 veces por semana'] },
+      { icon: '🕘', label: 'Horario', value: ['8:30 a.m. a 12:30 p.m.'] },
+    ],
+    talleres: [
+      { icon: '🍳', name: 'Cocina' },
+      { icon: '🧱', name: 'Construcción' },
+      { icon: '🏺', name: 'Arcilla' },
+      { icon: '🔦', name: 'Laboratorio de luz y sombra' },
+      { icon: '🌿', name: 'Naturaleza' },
+      { icon: '🎨', name: 'Pintura y diseño' },
+      { icon: '🤸', name: 'Motricidad' },
+      { icon: '💧', name: 'Laboratorio de agua' },
+    ],
+    precios: {
+      title: 'Inversión mensual por sede',
+      cols: ['3 veces por semana', '2 veces por semana'],
+      rows: [
+        { label: 'Los Olivos', values: ['S/ 590', 'S/ 449'] },
+        { label: 'Surco', values: ['S/ 989', 'S/ 689'] },
+      ],
+    },
+    promo: { text: '10% de descuento hasta el 20 de diciembre del 2026', until: '2026-12-20' },
+    condiciones: [
+      'El pago de la mensualidad incluye materiales durante todo el programa.',
+      'La inscripción al programa está sujeta a una evaluación.',
+      'Las vacantes son limitadas y están sujetas a la disponibilidad de cada clase.',
+      'Para reservar una vacante es necesario realizar el pago de preinscripción.',
+    ],
+    waMsg: 'Hola, quisiera información sobre el taller Verano Colorido 2027 del Nido Voces y Colores.',
+  },
+];

@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -10,7 +11,7 @@ import { hasTeam } from '../data/equipo';
 import { wa } from '../data/site';
 import { nidoSchema } from '../data/seo';
 import { getImage } from 'astro:assets';
-import { nido, objetivo, info, metodologia, corrientes, aula, beneficios, inversion } from '../data/nido';
+import { nido, objetivo, info, metodologia, corrientes, aula, beneficios, inversion, programas } from '../data/nido';
 
 import logoVC from '../assets/nido/logo-voces-colores.png';
 import fotoHero from '../assets/nido/nido-bloques.jpg';
@@ -21,6 +22,13 @@ import fotoAula2 from '../assets/nido/aula-2.jpg';
 import fotoArenero from '../assets/nido/arenero.jpg';
 import fotoSensorial from '../assets/nido/juego-sensorial.jpg';
 import fotoArte from '../assets/nido/arte.jpg';
+import fotoAtelier from '../assets/nido/programas/atelier.jpg';
+import fotoVerano from '../assets/nido/programas/verano.jpg';
+
+const fotosProg: Record<string, { src: ImageMetadata; alt: string }> = {
+  atelier: { src: fotoAtelier, alt: 'Maestra mostrando una flor a un bebé durante el Atelier Creativo' },
+  verano: { src: fotoVerano, alt: 'Niño feliz jugando en el laboratorio de agua del taller de verano' },
+};
 
 const base = Astro.site ?? new URL(Astro.url.origin);
 const pageUrl = new URL(Astro.url.pathname, base).href;
@@ -30,9 +38,17 @@ const schema = nidoSchema(base, pageUrl, new URL(fotoSchema.src, base).href);
 const waNido = (msg: string) => wa(msg, nido.whatsapp);
 
 // La promoción se muestra sólo si todavía está vigente al publicar la web.
-const promoVigente = new Date() <= new Date(`${inversion.promo.until}T23:59:59-05:00`);
+const vigente = (until?: string) => !until || new Date() <= new Date(`${until}T23:59:59-05:00`);
+const promoVigente = vigente(inversion.promo.until);
+
+// Tarjetas de la sección "Programas": el Nido (detalle en esta misma página) + los talleres.
+const resumen = [
+  { id: 'informacion', name: `Nido ${nido.year}`, age: '1 a 4 años', color: 'o', short: 'Programa anual de 10 meses desde marzo, 3 o 5 veces por semana.', foto: fotoLuz, alt: 'Niñas y niños explorando arena sobre una mesa de luz' },
+  ...programas.map((p) => ({ id: p.id, name: p.name, age: p.age, color: p.color, short: p.short, foto: fotosProg[p.id].src, alt: fotosProg[p.id].alt })),
+];
 
 const subnav = [
+  { href: '#programas', label: 'Programas' },
   { href: '#objetivo', label: 'Objetivo' },
   { href: '#informacion', label: 'Información' },
   { href: '#metodologia', label: 'Metodología' },
@@ -40,6 +56,7 @@ const subnav = [
   ...(hasTeam('nido') ? [{ href: '#equipo', label: 'Equipo' }] : []),
   { href: '#beneficios', label: 'Beneficios' },
   { href: '#inversion', label: 'Inversión' },
+  ...programas.map((p) => ({ href: `#${p.id}`, label: p.name.replace(/ \d{4}$/, '') })),
 ];
 ---
 <BaseLayout title={nido.title} description={nido.description} image={fotoHero} imageAlt="Maestra del Nido Voces y Colores jugando con bloques de madera junto a niños" schema={schema}>
@@ -88,6 +105,31 @@ const subnav = [
       </div>
     </nav>
 
+    <!-- Programas -->
+    <section class="vc-section vc-progs" id="programas">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker vc-kicker">Programas {nido.year}</span>
+          <h2>Elige el programa ideal para tu peque</h2>
+        </div>
+        <div class="vc-progs__grid">
+          {resumen.map((r) => (
+            <a class={`vc-prog vc-prog--${r.color} reveal`} href={`#${r.id}`}>
+              <div class="vc-prog__media">
+                <Image src={r.foto} alt={r.alt} widths={[360, 560]} sizes="(max-width: 900px) 90vw, 360px" />
+                <span class="vc-prog__age">{r.age}</span>
+              </div>
+              <div class="vc-prog__body">
+                <h3>{r.name}</h3>
+                <p>{r.short}</p>
+                <span class="vc-prog__more">Ver programa →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <!-- Objetivo + información general -->
     <section class="vc-section" id="objetivo">
       <div class="container vc-split">
@@ -121,7 +163,7 @@ const subnav = [
             </div>
           ))}
         </div>
-        <p class="vc-note reveal">* Puede variar de acuerdo a la sede.</p>
+        <p class="vc-note reveal">* Puede variar de acuerdo a la clase y la sede.</p>
       </div>
       <Wave position="bottom" class="wave--vc-bottom" />
     </section>
@@ -229,6 +271,63 @@ const subnav = [
         </div>
       </div>
     </section>
+
+    <!-- Talleres: Atelier Creativo y Verano Colorido -->
+    {programas.map((p, idx) => (
+      <section class={`vc-section vc-pdet vc-pdet--${p.color} ${idx % 2 ? 'vc-section--cream' : ''}`} id={p.id}>
+        <div class="container">
+          <div class="vc-pdet__top">
+            <div class="vc-pdet__media reveal">
+              <Image src={fotosProg[p.id].src} alt={fotosProg[p.id].alt} widths={[420, 640, 860]} sizes="(max-width: 900px) 90vw, 420px" />
+              <span class="vc-prog__age">{p.age}</span>
+            </div>
+            <div class="reveal">
+              <span class="kicker vc-kicker">Programa {nido.year}</span>
+              <h2>{p.name}</h2>
+              <p class="vc-text">{p.desc}</p>
+              <dl class="vc-pdet__info">
+                {p.info.map((i) => (
+                  <div><dt><span aria-hidden="true">{i.icon}</span> {i.label}</dt>{i.value.map((v) => <dd>{v}</dd>)}</div>
+                ))}
+              </dl>
+            </div>
+          </div>
+
+          {p.talleres && (
+            <div class="vc-pdet__talleres reveal">
+              <h3>Nuestros talleres</h3>
+              <ul>{p.talleres.map((t) => <li><span aria-hidden="true">{t.icon}</span>{t.name}</li>)}</ul>
+            </div>
+          )}
+
+          <div class="vc-pdet__bottom">
+            {p.precios && (
+              <div class="vc-ptable reveal">
+                <h3>{p.precios.title}</h3>
+                <table>
+                  <thead><tr><th scope="col"><span class="sr-only">Opción</span></th>{p.precios.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+                  <tbody>
+                    {p.precios.rows.map((r) => (
+                      <tr><th scope="row">{r.label}{r.sub && <small>{r.sub}</small>}</th>{r.values.map((v) => <td>{v}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <div class="vc-pdet__side reveal">
+              {p.promo && vigente(p.promo.until) && <p class="vc-promo">🎉 <b>{p.promo.text}</b></p>}
+              {p.condiciones && (
+                <div class="vc-condiciones">
+                  <h3>A tener en cuenta</h3>
+                  <ul>{p.condiciones.map((c) => <li>{c}</li>)}</ul>
+                </div>
+              )}
+              <a class="btn btn--wa btn--lg" href={waNido(p.waMsg)} target="_blank" rel="noopener"><Icon name="wa" /> Inscribir a mi peque</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
 
     <!-- Contacto -->
     <section class="vc-cta" id="contacto-nido">
