@@ -33,9 +33,18 @@ export const site = {
     'https://www.google.com/maps?q=CENTRO+INTEGRAL+CUSIWASI,+Los+Olivos,+Lima&z=17&output=embed',
 } as const;
 
-/** Enlace de WhatsApp con mensaje pre-escrito. */
+/** Se agrega a todos los mensajes para saber que la persona escribe desde la web. */
+const WA_ORIGEN = 'vengo de su página web.';
+
+/** "Hola Cusiwasi, quiero…" → "Hola Cusiwasi, vengo de su página web. Quiero…" */
+const conOrigen = (message: string) => {
+  const [, saludo = 'Hola', resto] = message.match(/^(?:(Hola[^,]*),\s*)?(.*)$/s)!;
+  return `${saludo}, ${WA_ORIGEN} ${resto.replace(/\p{L}/u, (l) => l.toLocaleUpperCase('es'))}`;
+};
+
+/** Enlace de WhatsApp con mensaje pre-escrito (siempre indica que viene de la web). */
 export const wa = (message = 'Hola Cusiwasi, quisiera más información.', number: string = site.whatsapp) =>
-  `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  `https://wa.me/${number}?text=${encodeURIComponent(conOrigen(message))}`;
 
 /** WhatsApp de Admisión del Nido Voces y Colores (del folleto Nido 2027). */
 export const NIDO_WHATSAPP = '51918559763';
