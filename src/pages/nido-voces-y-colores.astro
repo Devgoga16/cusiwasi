@@ -43,7 +43,7 @@ const promoVigente = vigente(inversion.promo.until);
 
 // Tarjetas de la sección "Programas": el Nido (detalle en esta misma página) + los talleres.
 const resumen = [
-  { id: 'informacion', name: `Nido ${nido.year}`, age: '1 a 4 años', color: 'o', short: 'Programa anual de 10 meses desde marzo, 3 o 5 veces por semana.', foto: fotoLuz, alt: 'Niñas y niños explorando arena sobre una mesa de luz' },
+  { id: 'informacion', name: `Nido ${nido.year}`, age: '1 a 4 años', color: 'o', short: 'Fecha de inicio: Marzo 2027. Duración: 10 Meses.', foto: fotoLuz, alt: 'Niñas y niños explorando arena sobre una mesa de luz' },
   ...programas.map((p) => ({ id: p.id, name: p.name, age: p.age, color: p.color, short: p.short, foto: fotosProg[p.id].src, alt: fotosProg[p.id].alt })),
 ];
 
@@ -163,7 +163,7 @@ const subnav = [
             </div>
           ))}
         </div>
-        <p class="vc-note reveal">* Puede variar de acuerdo a la clase y la sede.</p>
+        <p class="vc-note reveal">*Puede variar de acuerdo a la clase y sede.</p>
       </div>
       <Wave position="bottom" class="wave--vc-bottom" />
     </section>
@@ -201,7 +201,6 @@ const subnav = [
           </div>
           <div class="reveal">
             {aula.text.map((p) => <p class="vc-text">{p}</p>)}
-            <p class="vc-inspira">Sectores que ofrecen múltiples posibilidades de exploración y expresión:</p>
             <ul class="vc-sectores">
               {aula.sectores.map((s) => <li><span>{s.icon}</span>{s.name}</li>)}
             </ul>
@@ -243,9 +242,8 @@ const subnav = [
       <Wave position="top" class="wave--vc" />
       <div class="container">
         <div class="section-head reveal">
-          <span class="kicker vc-kicker">Inversión {nido.year}</span>
-          <h2>Elige tu sede y frecuencia</h2>
-          <p>Matrícula única y 10 cuotas mensuales.</p>
+          <span class="kicker vc-kicker">Nido {nido.year}</span>
+          <h2>Inversión</h2>
         </div>
         <div class="vc-precios">
           {inversion.sedes.map((s, i) => (
@@ -253,8 +251,8 @@ const subnav = [
               <h3><Icon name="pin" /> {s.sede}</h3>
               <div class="vc-precio__mat"><span>Matrícula</span><b>{s.matricula}</b></div>
               <div class="vc-precio__rows">
-                <div><span>3 veces por semana<small>Lunes, miércoles y viernes</small></span><b>{s.tres}<small>/ cuota</small></b></div>
-                <div><span>5 veces por semana<small>Lunes a viernes</small></span><b>{s.cinco}<small>/ cuota</small></b></div>
+                <div><span>L, M y V</span><b>{s.tres}</b></div>
+                <div><span>L a V</span><b>{s.cinco}</b></div>
               </div>
               <a class="btn btn--wa" href={waNido(`Hola, quisiera información sobre la inscripción al Nido Voces y Colores 2027 en la sede ${s.sede}.`)} target="_blank" rel="noopener"><Icon name="wa" /> Consultar vacantes en {s.sede}</a>
             </article>
@@ -305,7 +303,7 @@ const subnav = [
               <div class="vc-ptable reveal">
                 <h3>{p.precios.title}</h3>
                 <table>
-                  <thead><tr><th scope="col"><span class="sr-only">Opción</span></th>{p.precios.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+                  <thead><tr><th scope="col">{p.precios.head}</th>{p.precios.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
                   <tbody>
                     {p.precios.rows.map((r) => (
                       <tr><th scope="row">{r.label}{r.sub && <small>{r.sub}</small>}</th>{r.values.map((v) => <td>{v}</td>)}</tr>

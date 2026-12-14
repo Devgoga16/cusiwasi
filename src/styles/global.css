@@ -946,3 +946,4 @@ h3{font-size:1.25rem;font-weight:700}
   .vc-pdet__side .btn{width:100%;justify-content:center}
 }
 .vc-pdet:not(.vc-section--cream) .vc-pdet__info div{background:#fff;box-shadow:0 4px 14px rgba(74,56,45,.06)}
+.vc-ptable thead th:first-child{text-align:left;padding-left:.9rem}
