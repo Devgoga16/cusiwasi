@@ -1,16 +1,29 @@
 (() => {
-  // Splash: se oculta cuando la página terminó de cargar, pero dejamos
-  // que el logo termine de armarse (≈1.3 s) para que no parpadee.
+  // Orden de carga: el logo se arma, carga la foto del banner y recién
+  // entonces se muestra la página (y después el aviso de promoción).
+  // Si la red está muy lenta, a los 6 s se muestra igual.
   const splash = document.getElementById('splash');
+  const heroImg = document.querySelector('.slide.is-active img, .vc-hero__frame img');
+  const imgReady = (img) => new Promise((res) => {
+    if (!img || (img.complete && img.naturalWidth)) return res();
+    img.addEventListener('load', res, { once: true });
+    img.addEventListener('error', res, { once: true });
+  });
+  const pageReady = Promise.race([
+    Promise.all([imgReady(heroImg), document.fonts ? document.fonts.ready : null]),
+    new Promise((res) => setTimeout(res, 6000)),
+  ]);
+  const announce = () => { window.cwReady = true; document.dispatchEvent(new Event('cw:ready')); };
   if (splash) {
-    const MIN = 1300; // ms desde que empezó a cargar la página
-    const hide = () => {
+    const MIN = 1300; // lo que tarda el logo en armarse
+    pageReady.then(() => {
       setTimeout(() => {
         splash.classList.add('is-done');
-        setTimeout(() => splash.remove(), 600);
+        setTimeout(() => { splash.remove(); announce(); }, 500);
       }, Math.max(0, MIN - performance.now()));
-    };
-    if (document.readyState === 'complete') hide(); else window.addEventListener('load', hide, { once: true });
+    });
+  } else {
+    pageReady.then(announce);
   }
 
   const header = document.getElementById('header');

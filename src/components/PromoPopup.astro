@@ -6,11 +6,18 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { wa } from '../data/site';
 import foto from '../assets/galeria/terapia.png';
+import flyer from '../assets/promo/dias-cusi.jpg';
+
+// Flyer de campaña: se muestra hasta esta fecha; después vuelve la foto de siempre.
+const FLYER_HASTA = '2026-12-18';
 ---
-<dialog class="promo-pop" id="promo-pop" aria-labelledby="promo-pop-title">
+<dialog class="promo-pop" id="promo-pop" aria-labelledby="promo-pop-title" data-flyer-hasta={FLYER_HASTA}>
   <div class="promo-pop__box">
     <button class="promo-pop__close" type="button" aria-label="Cerrar aviso" data-close>×</button>
-    <div class="promo-pop__media">
+    <div class="promo-pop__media promo-pop__media--flyer">
+      <Image src={flyer} alt="Días Cusi, del 14 al 18 de diciembre: hasta 50% de descuento en la primera consulta y hasta 3 sesiones de obsequio en tu primer plan. Terapia de conducta, emocional, aprendizaje y concentración." widths={[400, 720, 1080]} sizes="(max-width: 640px) 80vw, 400px" quality={82} loading="eager" />
+    </div>
+    <div class="promo-pop__media promo-pop__media--foto">
       <Image src={foto} alt="Terapeuta de Cusiwasi trabajando con una niña con tarjetas de imágenes" widths={[400, 700]} sizes="(max-width: 640px) 92vw, 340px" quality={72} />
     </div>
     <div class="promo-pop__copy">
@@ -34,14 +41,16 @@ import foto from '../assets/galeria/terapia.png';
     var close = function () { d.close(); };
     d.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', close); });
     d.addEventListener('click', function (e) { if (e.target === d) close(); });
+    // Pasada la fecha del flyer se muestra la foto de siempre.
+    var hasta = d.getAttribute('data-flyer-hasta');
+    if (hasta && Date.now() > Date.parse(hasta + 'T23:59:59-05:00')) d.classList.add('promo-pop--sin-flyer');
+    // Se abre cuando la página ya está lista (logo terminado y banner cargado).
     var open = function () {
-      // Espera a que termine la pantalla de carga, si se está mostrando.
-      var wait = document.getElementById('splash') ? 2200 : 900;
       setTimeout(function () {
         d.showModal();
         try { sessionStorage.setItem('cw-promo', '1'); } catch (e) {}
-      }, wait);
+      }, 700);
     };
-    if (document.readyState === 'complete') open(); else addEventListener('load', open, { once: true });
+    if (window.cwReady) open(); else document.addEventListener('cw:ready', open, { once: true });
   })();
 </script>
