@@ -18,6 +18,7 @@ export const nido = {
   whatsapp: NIDO_WHATSAPP,
   whatsappMsg: 'Hola, quiero agendar una visita al Nido Voces y Colores.',
   infoMsg: 'Hola, quisiera información sobre la inscripción al Nido Voces y Colores 2027.',
+  brochure: '/brochures/nido-2027.pdf',
   contacto: { name: 'Sandy Rojas', role: 'Admisión', phoneDisplay: '918 559 763', phone: '+51918559763' },
 };
 
@@ -98,6 +99,8 @@ export type Programa = {
   talleres?: { icon: string; name: string }[];
   condiciones?: string[];
   waMsg: string;
+  /** Brochure en PDF (carpeta public/brochures). */
+  brochure: string;
 };
 
 export const programas: Programa[] = [
@@ -131,6 +134,7 @@ export const programas: Programa[] = [
       'Una vez hecho el abono no hay reembolso.',
     ],
     waMsg: 'Hola, quisiera información sobre el Atelier Creativo 2027 del Nido Voces y Colores.',
+    brochure: '/brochures/atelier-creativo-2027.pdf',
   },
   {
     id: 'verano',
@@ -174,5 +178,6 @@ export const programas: Programa[] = [
       'Para reservar una vacante es necesario realizar el pago de preinscripción.',
     ],
     waMsg: 'Hola, quisiera información sobre el taller Verano Colorido 2027 del Nido Voces y Colores.',
+    brochure: '/brochures/verano-colorido-2027.pdf',
   },
 ];

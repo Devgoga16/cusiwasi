@@ -267,6 +267,9 @@ const subnav = [
             {inversion.condiciones.map((c) => <li>{c}</li>)}
           </ul>
         </div>
+        <p class="vc-brochure reveal">
+          <a class="btn btn--ghost btn--lg" href={nido.brochure} download><Icon name="download" /> Descargar brochure Nido {nido.year} (PDF)</a>
+        </p>
       </div>
     </section>
 
@@ -320,7 +323,10 @@ const subnav = [
                   <ul>{p.condiciones.map((c) => <li>{c}</li>)}</ul>
                 </div>
               )}
-              <a class="btn btn--wa btn--lg" href={waNido(p.waMsg)} target="_blank" rel="noopener"><Icon name="wa" /> Inscribir a mi peque</a>
+              <div class="vc-pdet__ctas">
+                <a class="btn btn--wa btn--lg" href={waNido(p.waMsg)} target="_blank" rel="noopener"><Icon name="wa" /> Inscribir a mi peque</a>
+                <a class="btn btn--ghost btn--lg" href={p.brochure} download><Icon name="download" /> Descargar brochure (PDF)</a>
+              </div>
             </div>
           </div>
         </div>

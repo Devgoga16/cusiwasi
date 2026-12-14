@@ -972,3 +972,7 @@ h3{font-size:1.25rem;font-weight:700}
   .promo-pop:not(.promo-pop--sin-flyer) .promo-pop__copy p{font-size:.92rem}
   .promo-pop:not(.promo-pop--sin-flyer) .promo-pop__badge{font-size:.9rem}
 }
+/* Brochures en PDF */
+.vc-pdet__ctas{display:flex;flex-wrap:wrap;gap:.7rem}
+.vc-brochure{text-align:center;margin-top:1.8rem}
+@media (max-width:560px){.vc-pdet__ctas{width:100%}.vc-pdet__ctas .btn,.vc-brochure .btn{width:100%;justify-content:center}}
